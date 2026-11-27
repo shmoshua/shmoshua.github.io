@@ -48,8 +48,6 @@
     .article-date{display:block;color:var(--muted)}
     .article-links{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;font-size:14px;line-height:1.5}
     .article-links a{white-space:nowrap;text-decoration-thickness:1px;text-underline-offset:5px}
-    .article-links button{padding:0;border:0;background:none;white-space:nowrap;font:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
-    .article-links button:disabled{color:var(--faint);cursor:default}
     @media screen{
       .hero h1{font-size:clamp(46px,4.6vw,64px);font-style:normal;line-height:1.05;letter-spacing:-.04em;margin-bottom:22px}
       .hero .eyebrow{font-size:11px;margin-bottom:18px}
@@ -138,9 +136,7 @@
             <time class="article-date" datetime="2026-11-24">November 24, 2026</time>
           </div>
           <nav class="article-links" aria-label="Article resources">
-            <a href="https://shmoshua.github.io/notes/graph-debate/">Technical notes ↗</a>
             <a href="recursive-factor-graph-debate.pdf" download>PDF</a>
-            <button type="button" disabled title="Markdown available with the finished article">Markdown version</button>
           </nav>
         </div>
         <figure class="hero-art" aria-label="Recursive debates moving through a dense graph in tilted perspective">
@@ -1162,7 +1158,7 @@
       </section>
     </div>
   </main>
-  <footer class="site-footer"><span>Recursive Factor Graph Debate beyond trees · Working draft</span><div><a href="https://shmoshua.github.io/notes/graph-debate/">Technical notes</a> &nbsp;·&nbsp; <button class="print-button" type="button" id="print-article">Print this article</button></div></footer>
+  <footer class="site-footer"><span>Recursive Factor Graph Debate beyond trees · Working draft</span><div><button class="print-button" type="button" id="print-article">Print this article</button></div></footer>
   <script>
   (() => {
     const NS = 'http://www.w3.org/2000/svg';
