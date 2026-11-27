@@ -1,0 +1,72 @@
+/* Paper typography: the hero keeps its existing layout. */
+.article-section{font-family:var(--serif);font-optical-sizing:auto}
+.section-inner h2,.section-inner h3,.illustration{font-family:var(--sans)}
+.abstract{padding-bottom:24px;margin-bottom:36px;border-bottom:1px solid var(--line)}
+.section-inner .abstract h2{font:600 14px/1.5 var(--sans);letter-spacing:0;margin:0 0 12px}
+.abstract p:last-child{margin-bottom:0}
+.introduction{margin-bottom:36px;scroll-margin-top:36px}
+.statement{margin:24px 0;padding:18px 22px;background:var(--teal-wash);border-left:2px solid var(--teal)}
+.section-inner .statement-label,.section-inner .theorem-label{font-family:var(--serif);font-size:16px;font-weight:600;color:var(--teal);letter-spacing:0;text-transform:none;line-height:1.5;margin:0 0 12px}
+.statement p:last-child{margin-bottom:0}
+.statement p>.statement-label,.theorem p>.theorem-label{margin:0}
+.proof{display:flow-root;margin:16px 0 26px}
+.proof-label{font-weight:600}
+.proof-disclosure{display:block}
+:is(.statement,.theorem):has(+.proof-disclosure){margin-bottom:8px}
+:is(.statement,.theorem)+.proof-disclosure{margin-top:0}
+.proof-disclosure>summary{cursor:pointer;list-style-position:inside;font:inherit}
+.proof-disclosure>summary::marker{color:var(--teal);font-size:.8em}
+.proof-disclosure[open]>summary{margin-bottom:14px}
+.proof-disclosure .proof-content>p:last-child{margin-bottom:0}
+.proof .qed{float:right;margin-left:12px;color:var(--muted)}
+.proof .proof-end{margin:-8px 0 0;min-height:1em}
+.math-block{min-width:0;max-width:100%;margin:17px 0}
+.katex{font-size:1.04em}
+.math-block .katex-display{margin:0;padding:6px 2px 9px;overflow-x:auto;overflow-y:hidden}
+.math-block .katex-display>.katex{width:max-content;min-width:100%;padding-bottom:1px}
+.math-block:has(.equation-number){display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:15px;align-items:center}
+.equation-number{padding-bottom:3px;white-space:nowrap}
+.statement .math-block,.theorem .math-block{margin:16px 0 10px}
+.statement .math-block:last-child,.theorem .math-block:last-child{margin-bottom:0}
+#cor-amplification .math-block{max-width:none;margin-inline:-8px}
+.theorem.main-result{border-left-width:3px}
+.protocol .math-block{margin:10px 0 0}
+.illustration{margin:24px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.illustration summary{padding:12px 0;font-size:13px;line-height:1.6;color:var(--muted);cursor:pointer;list-style-position:inside}
+.illustration[open] summary{color:var(--ink)}
+.illustration .figure{width:100%;margin:12px 0 20px}
+.illustration .figure-top{gap:12px}
+.illustration .figure-label{font-size:11px}
+.illustration .control{font-size:12px;padding:8px 12px}
+.citation{font-size:.88em;white-space:nowrap;text-decoration:none;color:var(--teal)}
+.references{border-top:1px solid var(--line);padding-top:8px;margin-top:32px;font-size:14px;line-height:1.65}
+.references ol{padding-left:24px;margin:0}
+.references li{padding-left:3px;margin:0 0 12px}
+.statement[id],.theorem[id],.references li[id]{scroll-margin-top:36px}
+@media screen and (max-width:520px){
+  .abstract{padding-bottom:20px;margin-bottom:28px}
+  .introduction{margin-bottom:28px}
+  .statement{padding:16px 18px}
+  .math-block{font-size:15px;margin:15px 0}
+  .theorem .math-block{font-size:15px}
+  .illustration summary{font-size:12px}
+  .references{font-size:13px}
+}
+@media print{
+  .print-page{break-before:auto}
+  .article-section{padding-top:16pt}
+  .abstract{margin-bottom:14pt;padding-bottom:12pt}
+  .introduction{margin-bottom:14pt}
+  .section-inner .abstract h2{font-size:9pt;margin-bottom:6pt}
+  .statement{margin:15pt 0;padding:13pt 16pt;break-inside:avoid}
+  .proof{margin:9pt 0 12pt}
+  .proof-disclosure>summary{list-style:none}
+  .proof-disclosure[open]>summary{margin-bottom:6pt}
+  .math-block{margin:7pt 0;font-size:inherit}
+  .math-block .katex-display{overflow:visible;padding:3pt 0}
+  .statement .math-block,.theorem .math-block{margin:7pt 0}
+  .section-inner .statement-label,.section-inner .theorem-label{font-size:9pt;margin-bottom:6pt}
+  .illustration{display:none}
+  .references{font-size:8pt;margin-top:15pt}
+  .references li{margin-bottom:6pt}
+}

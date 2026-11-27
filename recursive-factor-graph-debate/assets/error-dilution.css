@@ -1,0 +1,20 @@
+.figure.dilution-figure{width:calc(100% + 32px);margin:30px -16px;font-family:var(--sans)}
+.dilution-graph{width:100%;min-width:0}
+.dilution-graph svg{display:block;width:100%;height:auto;overflow:visible}
+.dilution-graph text{font-family:var(--serif);fill:var(--ink);font-variant-numeric:tabular-nums}
+.dilution-graph .dilution-note{font-family:var(--sans);font-size:11px;fill:var(--muted)}
+.dilution-graph .dilution-tick{font-family:var(--sans);font-size:10px;fill:var(--muted)}
+.dilution-graph .dilution-value{font-size:16px}
+.dilution-graph .dilution-label{paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
+.dilution-figure figcaption{max-width:680px;margin:10px auto 0;padding:0 16px;font-size:12px;line-height:1.65}
+@media(min-width:960px){
+  .figure.dilution-figure{width:calc(100% + 160px);margin-left:-80px;margin-right:-80px}
+  .dilution-figure figcaption{padding:0}
+}
+@media(max-width:520px){
+  .dilution-figure figcaption{font-size:11px}
+}
+@media print{
+  .figure.dilution-figure{width:100%;margin:12pt 0;break-inside:avoid}
+  .dilution-figure figcaption{font-size:8pt;padding:0}
+}

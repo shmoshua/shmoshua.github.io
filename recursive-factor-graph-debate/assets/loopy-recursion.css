@@ -1,0 +1,24 @@
+.figure.loopy-recursion-figure{width:calc(100% + 32px);margin:24px -16px 30px;font-family:var(--sans)}
+.loopy-recursion-graph{width:100%;min-width:0}
+.loopy-recursion-graph svg{display:block;width:100%;height:auto;overflow:visible}
+.loopy-recursion-graph text{font-family:var(--serif);fill:var(--ink)}
+.loopy-recursion-graph .loop-note{font-family:var(--sans);font-size:11px;fill:var(--muted)}
+.loopy-recursion-graph .loop-value{font-size:13px;font-variant-numeric:tabular-nums}
+.loopy-recursion-graph .loop-delta{font-size:12px;font-variant-numeric:tabular-nums;fill:var(--teal)}
+.loopy-recursion-graph .loop-legible{paint-order:stroke;stroke:var(--paper);stroke-width:5px;stroke-linejoin:round}
+.loopy-recursion-figure .recursion-key{padding:0 22px}
+.loopy-recursion-figure figcaption{font-size:12px;line-height:1.65;max-width:680px;margin:12px auto 0;padding:0 16px}
+@media(min-width:960px){
+  .figure.loopy-recursion-figure{width:calc(100% + 160px);margin-left:-80px;margin-right:-80px}
+  .loopy-recursion-figure figcaption{padding:0}
+}
+@media(max-width:520px){
+  .loopy-recursion-graph .loop-value{font-size:11px}
+  .loopy-recursion-graph .loop-delta{font-size:10px}
+  .loopy-recursion-graph .loop-note{font-size:10px}
+  .loopy-recursion-figure figcaption{font-size:11px}
+}
+@media print{
+  .figure.loopy-recursion-figure{width:100%;margin:12pt 0;break-inside:avoid}
+  .loopy-recursion-figure figcaption{font-size:8pt}
+}

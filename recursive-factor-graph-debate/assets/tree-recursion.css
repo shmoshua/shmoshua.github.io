@@ -1,0 +1,22 @@
+.figure.recursion-figure{width:100%;margin:20px 0 26px;font-family:var(--sans);color:var(--ink)}
+.recursion-graph{width:100%;min-width:0}
+.recursion-graph svg{display:block;width:100%;height:auto;overflow:visible}
+.recursion-graph text{fill:var(--ink);font-family:var(--serif)}
+.recursion-graph .recursion-svg-note{fill:var(--muted);font-family:var(--sans);font-size:11px}
+.recursion-graph .recursion-svg-value{font-size:13px;font-variant-numeric:tabular-nums}
+.recursion-edge{stroke-width:1.6;opacity:.9}
+.recursion-key{display:flex;justify-content:flex-end;margin-top:2px}
+.recursion-legend{display:flex;align-items:center;gap:7px;font-size:10px;line-height:1.4;color:var(--muted);font-variant-numeric:tabular-nums}
+.recursion-legend>span:first-child{margin-right:3px}
+.recursion-spectrum{width:80px;height:5px;background:linear-gradient(90deg,#9d7d98,#e3e6dc 50%,#3c8178);position:relative}
+.recursion-spectrum:after{content:'';position:absolute;left:50%;top:-2px;width:1px;height:9px;background:var(--paper)}
+.recursion-figure figcaption{font-size:12px;line-height:1.65;margin-top:12px}
+@media(max-width:520px){
+  .recursion-graph .recursion-svg-value{font-size:11px}
+  .recursion-spectrum{width:60px}
+  .recursion-figure figcaption{font-size:11px}
+}
+@media print{
+  .figure.recursion-figure{margin:12pt 0;break-inside:avoid}
+  .recursion-figure figcaption{font-size:8pt}
+}

@@ -1,0 +1,1511 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Recursive verification of effective fields in binary graphical models: exact tilted-state recursion, finite-depth soundness, and a threshold for uniform accuracy, with proofs.">
+  <meta name="theme-color" content="#fcfcfa">
+  <title>Recursive Factor Graph Debate beyond trees</title>
+  <meta name="author" content="Joshua Park">
+  <meta name="contributor" content="Leonardo Costa Lesage; Stephan Wäldchen">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&amp;display=swap" rel="stylesheet">
+  <style>
+    :root{--paper:#fcfcfa;--ink:#252d2a;--muted:#6d7671;--faint:#a4ada7;--line:#e1e5df;--teal:#467c70;--teal-wash:#edf4ef;--copper:#bb754c;--copper-wash:#f7eee5;--serif:'Source Serif 4',Georgia,serif;--sans:'DM Sans',Arial,sans-serif}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:40px}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:18px;line-height:1.72;-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px}button,input{font:inherit}button{color:inherit;cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--teal);outline-offset:5px}::selection{background:#dce9df}svg{display:block;max-width:100%}p{margin:0 0 1.22em}strong{font-weight:650}em{font-family:var(--serif)}.skip-link{position:absolute;top:-80px;left:20px;background:var(--paper);padding:8px;z-index:10}.skip-link:focus{top:8px}.site-header{max-width:1320px;margin:0 auto;padding:26px 44px;display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid var(--line);font-size:13px;line-height:1.3;letter-spacing:.08em;text-transform:uppercase}.site-title{text-decoration:none;font-weight:600;letter-spacing:.14em}.header-right{display:flex;align-items:center;gap:27px;color:var(--muted)}.header-right a{letter-spacing:0;text-transform:none;font-size:14px}.draft-label{padding-left:18px;border-left:1px solid var(--line)}.hero{max-width:1320px;margin:auto;padding:88px 44px 60px;display:grid;grid-template-columns:1fr 1.12fr;gap:34px;align-items:center;min-height:690px}.eyebrow{color:var(--muted);font-size:12px;font-weight:500;letter-spacing:.13em;text-transform:uppercase;margin:0 0 24px}.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(62px,6.2vw,91px);line-height:.99;letter-spacing:-.055em;margin:0 0 30px}.hero h1 em{font-weight:400;letter-spacing:-.05em}.dek{font-family:var(--serif);font-size:25px;line-height:1.42;letter-spacing:-.018em;max-width:455px;margin-bottom:26px}.byline{font-size:13px;color:var(--muted);display:flex;gap:13px;align-items:center;flex-wrap:wrap}.byline .divider{width:22px;height:1px;background:var(--faint)}.hero-art{position:relative;margin:0;min-width:0;align-self:stretch;display:flex;flex-direction:column;justify-content:center}.hero-art svg{width:100%;height:470px;overflow:visible}.hero-controls{display:flex;align-items:center;justify-content:flex-end;gap:16px;margin-top:8px}.text-toggle{background:transparent;border:0;border-bottom:1px solid transparent;padding:4px 0;font-size:13px;color:var(--muted);line-height:1.6}.text-toggle[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--ink)}.hero-caption{font-size:13px;color:var(--muted);margin:16px 0 0;text-align:right;line-height:1.5}.hero-separator{max-width:1232px;margin:0 auto;border:0;border-top:1px solid var(--line)}.toc{position:fixed;left:max(24px,calc(50vw - 610px));top:145px;width:146px;font-size:12px;line-height:1.55;opacity:0;pointer-events:none;transition:opacity .25s;z-index:3}.toc.visible{opacity:1;pointer-events:auto}.toc-label{font-size:11px;letter-spacing:.1em;color:var(--faint);margin:0 0 16px}.toc a{display:block;padding:7px 0 7px 12px;border-left:1px solid var(--line);text-decoration:none;color:var(--muted)}.toc a.active{border-left:2px solid var(--teal);padding-left:11px;color:var(--ink)}.article-section{scroll-margin-top:38px;padding:66px 24px 0}.section-inner{max-width:680px;margin:auto}.section-inner h2{font-size:31px;line-height:1.21;letter-spacing:-.035em;font-weight:600;margin:0 0 26px}.section-inner h3{font-size:20px;line-height:1.35;margin:32px 0 18px;font-weight:600;letter-spacing:-.015em}.opening-line{font-family:var(--serif);font-size:24px;line-height:1.48;letter-spacing:-.012em;margin-bottom:27px}.section-kicker{font-size:12px;letter-spacing:.09em;color:var(--muted);text-transform:uppercase;margin-bottom:14px}.equation{font-family:var(--serif);font-size:23px;line-height:1.6;text-align:center;padding:18px 10px;margin:24px 0;overflow-wrap:anywhere}.equation sub,.math sub{font-size:.65em}.equation sup,.math sup{font-size:.7em}.math{font-family:var(--serif);font-size:1.08em;font-style:italic;white-space:nowrap}.equation .roman{font-style:normal}.frac{display:inline-flex;vertical-align:middle;flex-direction:column;text-align:center;font-size:.85em;line-height:1.35;margin:0 .15em}.frac>span:first-child{border-bottom:1px solid currentColor;padding:0 .2em .08em}.frac>span:last-child{padding:.08em .2em 0}.equation-note{display:block;font:13px/1.6 var(--sans);color:var(--muted);margin-top:10px}.aside-note{font-size:14px;line-height:1.65;color:var(--muted);padding-left:17px;border-left:1px solid var(--line);margin:24px 0}.figure{margin:38px -65px 32px;width:calc(100% + 130px)}.figure figcaption{max-width:680px;margin:18px auto 0;font-size:14px;line-height:1.6;color:var(--muted)}.figure strong{color:var(--ink);font-weight:500}.figure-top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-bottom:14px}.figure-label{font-size:12px;color:var(--muted);letter-spacing:.07em;text-transform:uppercase}.control-group{display:flex;gap:6px;flex-wrap:wrap}.control{font-size:13px;line-height:1.3;padding:9px 13px;border:1px solid var(--line);border-radius:20px;background:transparent;transition:background .2s,color .2s,border-color .2s}.control:hover{background:#f0f2ed}.control[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}.graph-surface{width:100%;min-width:0}.graph-surface svg{width:100%;height:290px;overflow:visible}.figure-status{font-size:13px;color:var(--muted);line-height:1.5;margin-top:12px;min-height:20px}.concept-line{font-family:var(--serif);font-size:29px;line-height:1.35;letter-spacing:-.02em;padding:15px 0 15px 25px;border-left:2px solid var(--teal);margin:35px 0}.details{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:26px 0;font-size:15px;line-height:1.7}.details summary{padding:14px 0;cursor:pointer;font-weight:500;list-style-position:inside}.details>div{padding:4px 0 15px}.details .equation{font-size:20px;padding:7px 0;margin:15px 0}.details p:last-child{margin-bottom:0}.protocol{margin:24px 0 28px;padding:0;list-style:none;counter-reset:protocol}.protocol li{position:relative;padding:0 0 15px 40px;counter-increment:protocol}.protocol li::before{content:counter(protocol);position:absolute;left:0;top:5px;font-size:13px;color:var(--muted);width:23px;text-align:center;border-bottom:1px solid var(--line);line-height:1.5}.protocol li:last-child{padding-bottom:0}.theorem{margin:30px 0;background:var(--teal-wash);padding:24px 28px 21px;border-left:2px solid var(--teal)}.theorem-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.12em;color:var(--teal);margin:0 0 12px}.theorem p{font-size:16px;line-height:1.65}.theorem p:last-child{margin:0}.theorem .equation{font-size:23px;margin:16px -8px;padding:2px 0;line-height:1.8}.bound-term{display:inline-block;white-space:nowrap}.bound-plus{padding:0 .2em}.bound-key{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 30px;font-size:12px;color:var(--muted);line-height:1.5;margin-top:12px}.bound-key span::before{content:'';display:inline-block;width:15px;height:2px;vertical-align:middle;margin-right:7px;background:var(--copper)}.bound-key span+span::before{background:#8b9790}.regimes{margin:34px 0 29px;display:grid;grid-template-columns:1fr 1fr;gap:36px;position:relative;border-top:1px solid var(--line);padding-top:22px}.regimes>div:last-child{border-left:1px solid var(--line);padding-left:30px}.regime-symbol{font-family:var(--serif);font-size:32px;line-height:1.2;margin-bottom:10px}.regimes p{font-size:15px;line-height:1.6;margin:0}.regimes strong{display:block;font-size:17px;margin-bottom:6px}.editor-note{padding:20px 24px;background:var(--copper-wash);border-left:2px solid var(--copper);margin:30px 0;font-size:14px;line-height:1.65;color:#785b46}.editor-note strong{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px;color:#8e613e}.related{border-top:1px solid var(--line);margin-top:38px;padding-top:22px;font-size:14px;color:var(--muted);line-height:1.65}.site-footer{max-width:1232px;margin:72px auto 0;padding:24px 0 35px;border-top:1px solid var(--line);display:flex;gap:20px;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted)}.site-footer a{font-size:13px}.print-button{background:none;border:0;padding:0;font-size:13px;color:var(--muted);text-decoration:underline;text-underline-offset:4px}.screen-reader-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.hero-node,.hero-edge{transition:opacity .65s,stroke .65s,fill .65s}.hero-edge{fill:none}.hero-tag{font:12px var(--sans);fill:var(--muted)}.graph-label{font-family:var(--serif);font-style:italic;fill:var(--ink)}.graph-note{font:13px var(--sans);fill:var(--muted)}.graph-edge{fill:none;stroke:#a8b5ac;stroke-width:1.35}.graph-node{fill:var(--paper);stroke:#778b7f;stroke-width:1}.graph-accent{stroke:var(--teal)}.graph-frozen{fill:var(--copper-wash);stroke:var(--copper);stroke-width:.7}.graph-halo{fill:#edf4ef;stroke:var(--teal);stroke-width:1}.graph-removed{opacity:.24}
+    /* The graph keeps its scale inside a shorter, cropped title frame. */
+    .hero{position:relative;isolation:isolate;overflow:hidden;height:580px;min-height:580px;padding-top:40px;padding-bottom:40px}
+    .hero-copy{position:relative;z-index:2}
+    .hero-art{position:relative;display:block;height:100%;min-height:0;z-index:1;--path:#255e58;--tilt-low:#398c88;--tilt-high:#e9b64d}
+    .hero-viewport{position:absolute;left:-90px;right:-20px;top:30px;bottom:30px;overflow:hidden}
+    .hero-art svg{position:absolute;left:0;top:calc(50% - 233px);width:100%;height:466px;overflow:visible;max-width:none}
+    .network-live-edge{fill:none;stroke-linecap:round;transition:opacity .1s,stroke .1s,stroke-width .1s}
+    .network-node{transition:fill .14s,stroke .14s,opacity .1s}
+    .network-field-halo{transition:fill .14s,opacity .14s}
+    .network-history{fill:none;stroke:var(--path);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;opacity:.95}
+    .network-history-underlay{fill:none;stroke:var(--paper);stroke-width:5.5;stroke-linecap:round;stroke-linejoin:round;opacity:.8}
+    .hero-dialogue{position:absolute;z-index:3;right:14px;bottom:12px;width:max-content;max-width:min(270px,calc(100% - 28px));min-height:66px;margin:0;padding:8px 12px;font-size:16px;line-height:1.45;color:var(--ink);background:var(--paper);display:flex;flex-direction:column;justify-content:center}
+    .hero-dialogue strong{font-weight:600}
+    .hero-outcome{font:inherit;letter-spacing:inherit}
+    .hero-dialogue[data-outcome=fail] .hero-outcome{color:#a35e48}
+    #hero-graph{outline:none}
+    #hero-graph:focus-visible{outline:1px solid var(--teal);outline-offset:5px}
+    @media print{.hero-dialogue,.hero-callout-line{display:none}}
+    @media(min-width:1550px){.hero{padding-top:100px;padding-bottom:86px}.hero h1{font-size:99px}.hero-art svg{height:510px}}
+    @media(max-width:1179px){.toc{display:none}.hero{gap:16px;padding:70px 36px 50px;min-height:620px}.hero h1{font-size:72px}.hero-art svg{height:430px}.dek{font-size:23px}.site-footer{margin-left:30px;margin-right:30px}.hero-separator{margin:0 36px}}
+    @media(max-width:850px){.hero{grid-template-columns:1fr;padding:54px 30px 38px;gap:16px;min-height:0}.hero-copy{max-width:620px}.hero h1{font-size:76px}.hero h1 br:nth-of-type(2){display:none}.hero h1 em{display:block}.dek{max-width:600px}.hero-art{max-width:650px;width:100%;margin:0 auto}.hero-art svg{height:360px}.hero-controls{justify-content:center}.hero-caption{text-align:center}.figure{margin-left:0;width:100%}.site-header{padding:23px 30px}.article-section{padding-top:54px}.hero-separator{margin:0 30px}}
+    @media(max-width:520px){body{font-size:17px;line-height:1.72}.site-header{padding:20px 22px}.header-right{gap:12px}.header-right .date{display:none}.draft-label{font-size:11px;padding-left:12px}.hero{padding:44px 22px 32px}.eyebrow{font-size:11px;margin-bottom:22px}.hero h1{font-size:63px;letter-spacing:-.057em;margin-bottom:25px}.dek{font-size:23px;line-height:1.43}.hero-art svg{height:300px}.hero-caption{font-size:12px}.hero-controls{margin-top:0}.article-section{padding:45px 22px 0}.section-inner h2{font-size:28px}.opening-line{font-size:23px}.equation{font-size:21px;padding-left:0;padding-right:0}.figure{margin:29px 0}.figure-top{gap:12px}.figure-label{font-size:11px}.figure figcaption{font-size:13px}.graph-surface svg{height:265px}.figure-status{font-size:12px}.theorem{padding:20px 20px}.theorem .equation{font-size:20px}.bound-plus{display:block;line-height:1.1}.concept-line{font-size:26px;padding-left:18px}.regimes{gap:20px}.regimes>div:last-child{padding-left:20px}.regimes strong{font-size:16px}.regimes p{font-size:14px}.protocol li{padding-left:33px}.site-footer{margin:50px 22px 0;align-items:flex-start;flex-direction:column;gap:12px}.editor-note{padding:18px 20px}.header-right a{font-size:12px}.hero-separator{margin:0 22px}}
+    @media(max-width:360px){.hero h1{font-size:54px}.site-title{font-size:12px}.draft-label{font-size:10px;letter-spacing:.04em}}
+    @media(min-width:851px){.hero{height:580px;min-height:580px;padding-top:40px;padding-bottom:40px}.hero-art svg{height:466px}}
+    @media(max-width:850px){.hero{height:auto;min-height:0}.hero-art{height:360px}.hero-viewport{left:-30px;right:-30px;top:0;bottom:0}.hero-art svg{height:466px}.hero-dialogue{right:12px;bottom:10px}}
+    @media(max-width:520px){.hero-art{height:300px}.hero-viewport{left:-22px;right:-22px}.hero-art svg{top:calc(50% - 160px);height:320px}.hero-dialogue{font-size:15px;min-height:60px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+    .article-meta{font-size:14px;line-height:1.55;margin:0 0 22px}
+    .article-author{font-weight:600;margin:0 0 3px}
+    .article-credit{font-size:13px;color:var(--muted);margin:0 0 5px;line-height:1.55}
+    .article-credit span{color:var(--ink)}
+    .article-date{display:block;color:var(--muted)}
+    .article-links{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;font-size:14px;line-height:1.5}
+    .article-links a{white-space:nowrap;text-decoration-thickness:1px;text-underline-offset:5px}
+    .article-links button{padding:0;border:0;background:none;white-space:nowrap;font:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+    .article-links button:disabled{color:var(--faint);cursor:default}
+    @media screen{
+      .hero h1{font-size:clamp(46px,4.6vw,64px);font-style:normal;line-height:1.05;letter-spacing:-.04em;margin-bottom:22px}
+      .hero .eyebrow{font-size:11px;margin-bottom:18px}
+      .hero .dek{font-size:22px;line-height:1.4;max-width:460px;color:#56605b;margin-bottom:24px}
+    }
+    @media screen and (max-width:850px){.hero h1{font-size:56px}.hero .dek{max-width:570px}}
+    @media screen and (max-width:520px){.hero h1{font-size:42px}.hero .dek{font-size:20px}.article-meta,.article-links{font-size:13px}.article-links{gap:12px 18px}}
+    @media screen and (max-width:360px){.hero h1{font-size:37px}}
+    /* Compact research typography, including statements and future proofs. */
+    @media screen{
+      body{font-size:16px;line-height:1.7}
+      .article-section{padding-top:50px}
+      .section-inner p{margin-bottom:1.05em}
+      .section-inner h2{font-size:26px;line-height:1.3;margin-bottom:20px}
+      .section-inner h3{font-size:18px;line-height:1.4;margin:28px 0 14px}
+      .opening-line{font-family:var(--sans);font-size:inherit;line-height:inherit;letter-spacing:0}
+      .section-kicker{font-size:11px;margin-bottom:12px}
+      .equation{font-size:19px;line-height:1.65;padding:10px 8px;margin:20px 0}
+      .equation-note{font-size:12px;line-height:1.6}
+      .concept-line{font-size:21px;line-height:1.5;margin:26px 0;padding:10px 0 10px 20px}
+      .figure{margin-top:30px;margin-bottom:26px}
+      .figure figcaption{font-size:13px;line-height:1.65;margin-top:14px}
+      .figure-status{font-size:12px;line-height:1.6}
+      .theorem{margin:24px 0;padding:18px 22px}
+      .theorem p{font-size:inherit;line-height:inherit}
+      .theorem>.theorem-label{font-size:14px;line-height:1.5;font-weight:600;text-transform:none;letter-spacing:0;margin:0 0 12px}
+      .theorem p:last-child{margin-bottom:0}
+      .theorem .equation{font-size:19px;line-height:1.75;margin:14px -4px;padding:2px 0}
+      .details{font-size:16px;line-height:1.7;margin:22px 0}
+      .details summary{font-size:14px;padding:12px 0}
+      .details .equation{font-size:19px}
+      .proof{font-size:inherit;line-height:inherit;margin:18px 0 26px}
+      .proof-label{font-weight:600}
+      .proof .qed{float:right;font-family:var(--serif);margin-left:12px}
+      .protocol{margin:20px 0 24px}
+      .protocol li{padding-bottom:12px}
+    }
+    @media screen and (max-width:520px){
+      .article-section{padding-top:38px}
+      .section-inner h2{font-size:24px}
+      .equation,.theorem .equation,.details .equation{font-size:18px}
+      .theorem{padding:16px 18px}
+      .concept-line{font-size:20px}
+    }
+    @page{size:A4;margin:15mm 18mm}
+    @media print{html{scroll-behavior:auto}body{background:#fff;color:#222;font-size:9.4pt;line-height:1.42;-webkit-print-color-adjust:exact;print-color-adjust:exact}.site-header,.toc,.hero-controls,.print-button,.control-group,.details,.hero-separator,.site-footer{display:none!important}.print-page{break-before:page}.print-page:first-of-type{break-before:auto}.hero{padding:0 0 12pt;grid-template-columns:1.1fr 1fr;gap:18pt;min-height:0;max-width:none}.hero h1{font-size:38pt;line-height:.98;margin-bottom:12pt;letter-spacing:-.05em}.hero h1 br:nth-of-type(2){display:block}.hero h1 em{display:inline}.eyebrow{font-size:7pt;margin-bottom:12pt}.dek{font-size:12pt;line-height:1.3;margin-bottom:10pt}.byline{font-size:7pt}.hero-art svg{height:170pt}.hero-caption{font-size:7pt;margin-top:5pt;text-align:right}.article-section{padding:0}.section-inner{max-width:none}.section-kicker{font-size:7pt;margin-bottom:7pt}.section-inner h2{font-size:19pt;margin:0 0 12pt;line-height:1.2}.section-inner h3{font-size:12pt;margin:15pt 0 8pt}.opening-line{font-size:12pt;line-height:1.35;margin-bottom:12pt}p{margin-bottom:9pt}.equation{font-size:14pt;line-height:1.4;padding:4pt 0;margin:10pt 0}.equation-note{font-size:7pt;margin-top:5pt}.figure{width:100%;margin:16pt 0 12pt;break-inside:avoid}.figure-top{padding-bottom:6pt}.figure-label{font-size:7pt}.graph-surface svg{height:145pt}.figure-status{font-size:7pt;min-height:0;margin-top:4pt}.figure figcaption{font-size:7.8pt;line-height:1.4;margin-top:8pt}.concept-line{font-size:16pt;margin:16pt 0;padding:5pt 0 5pt 14pt}.aside-note{font-size:8pt;line-height:1.5;margin:12pt 0}.protocol{margin:12pt 0}.protocol li{padding-left:25pt;padding-bottom:7pt}.protocol li::before{font-size:8pt;top:2pt;width:15pt}.theorem{padding:13pt 16pt;margin:15pt 0;break-inside:avoid}.theorem p{font-size:9pt;line-height:1.45}.theorem-label{font-size:7pt;margin-bottom:6pt}.theorem .equation{font-size:14pt;margin:9pt 0}.bound-plus{display:inline}.bound-key{font-size:7pt;gap:20pt;margin-top:6pt}.regimes{margin:16pt 0;padding-top:12pt;gap:20pt}.regimes p{font-size:9pt;line-height:1.45}.regimes strong{font-size:11pt}.regime-symbol{font-size:23pt}.editor-note{font-size:8pt;line-height:1.5;padding:12pt 15pt;margin:15pt 0}.editor-note strong{font-size:7pt}.related{font-size:8pt;line-height:1.45;margin-top:17pt;padding-top:10pt}a{text-decoration:none}h2,h3{break-after:avoid}}
+    @media print{.hero{height:auto;overflow:visible}.hero h1{font-size:28pt;line-height:1.05}.article-meta{font-size:8pt;margin-bottom:8pt}.article-author{margin-bottom:2pt}.article-links{display:none}.hero-art{height:auto}.hero-viewport{position:relative;inset:auto;height:auto;overflow:visible}.hero-art svg{position:relative;left:0;top:0;width:100%;height:170pt}}
+  </style>
+  <link rel="stylesheet" href="assets/katex/katex.min.css">
+  <link rel="stylesheet" href="assets/paper.css?v=20261126-proof-spacing">
+  <link rel="stylesheet" href="assets/tree-recursion.css">
+  <link rel="stylesheet" href="assets/loopy-recursion.css">
+  <link rel="stylesheet" href="assets/error-dilution.css">
+  <script defer src="assets/katex/katex.min.js"></script>
+  <script defer src="assets/katex/contrib/auto-render.min.js"></script>
+  <script defer src="assets/paper.js"></script>
+  <script defer src="assets/tree-recursion.js"></script>
+  <script type="module" src="assets/loopy-recursion.mjs"></script>
+  <script type="module" src="assets/error-dilution.mjs"></script>
+</head>
+<body>
+  <a class="skip-link" href="#article-start">Skip to the article</a>
+  <header class="site-header">
+    <a class="site-title" href="https://shmoshua.github.io/notes/">Iliad Fellowship Artifact</a>
+    <div class="header-right"><span class="date">Debate</span></div>
+  </header>
+  <nav class="toc" aria-label="Article contents">
+    <p class="toc-label">CONTENTS</p>
+    <a href="#introduction" class="active">Introduction</a>
+    <a href="#factor-graph">Factor graphs and tree recursion</a>
+    <a href="#loops">Exact recursion on loopy graphs</a>
+    <a href="#tilts">The recursive debate protocol</a>
+    <a href="#threshold">The debate accuracy threshold</a>
+    <a href="#outlook">Implications and next steps</a>
+    <a href="#references-title">References</a>
+  </nav>
+  <main id="article-start">
+    <div class="print-page">
+      <section class="hero" aria-labelledby="article-title">
+        <div class="hero-copy">
+          <h1 id="article-title">Recursive<br> Factor Graph Debate<br>beyond trees</h1>
+          <!-- <p class="dek">Recursive verification of effective fields in binary graphical models.</p> -->
+          <div class="article-meta">
+            <p class="article-author" id="article-author">Joshua Park</p>
+            <p class="article-credit">In collaboration with <span>Leonardo Costa Lesage</span><br>Mentor: <span>Stephan Wäldchen</span></p>
+            <time class="article-date" datetime="2026-11-24">November 24, 2026</time>
+          </div>
+          <nav class="article-links" aria-label="Article resources">
+            <a href="https://shmoshua.github.io/notes/graph-debate/">Technical notes ↗</a>
+            <a href="recursive-factor-graph-debate.pdf" download>PDF</a>
+            <button type="button" disabled title="Markdown available with the finished article">Markdown version</button>
+          </nav>
+        </div>
+        <figure class="hero-art" aria-label="Recursive debates moving through a dense graph in tilted perspective">
+          <div class="hero-viewport">
+            <div class="hero-dialogue" id="hero-dialogue" aria-live="polite"></div>
+            <svg id="hero-graph" role="img" tabindex="0" aria-keyshortcuts="Space Enter" aria-description="Click or press Space to pause or resume. With reduced motion enabled, activate to show the next example." aria-label="An organic graph with branches, bridges and loops. Three debates replay along different paths from the same target."></svg>
+          </div>
+        </figure>
+      </section>
+      <hr class="hero-separator">
+      <section class="article-section" id="trees" data-section>
+        <div class="section-inner">
+          <div class="abstract" aria-labelledby="abstract-title">
+            <h2 id="abstract-title">Abstract</h2>
+            <p>
+              We extend recursive factor-graph debate for marginal inference from trees to arbitrary finite graphs and establish a threshold for the protocol’s uniform accuracy.
+              Using exact graph-to-tree marginal recursions, the protocol records inherited unary factors as visited vertices are removed, allowing a judge to follow one branch with at most \(R+1\) local queries at debate depth \(R\).
+              For binary pairwise models of maximum degree \(d\) and bounded edge-factor coefficients, the governing parameter is \(\rho=(d-1)\tanh J_{\max}\), where \(J_{\max}\) bounds the interaction strength.
+              When \(\rho&lt;1\), every announcement Alice can defend against every Bob strategy has effective-field error \(O(\rho^R+\varepsilon)\), with constants depending only on the model-class parameters and \(\varepsilon\) the judge’s checking tolerance.
+              When \(\rho&gt;1\), a fixed root error can be diluted into progressively smaller child errors until it falls within any positive checking tolerance.
+              We construct zero-field trees where this occurs despite exact intermediate checks and zero truncation error, ruling out an \(O(\varepsilon)\) guarantee uniform in depth and graph size.
+            </p>
+          </div>
+          <div class="introduction" id="introduction">
+            <h2>Introduction</h2>
+            <p>
+              Scalable oversight asks how a limited judge can evaluate work that exceeds their unaided capabilities.
+              AI debate approaches this by having competing models expose errors in one another’s claims <a class="citation" href="#ref-ai-debate">[1]</a>.
+              In question-answering experiments, debate improved human and model judges’ accuracy when debaters had access to information withheld from the judge <a class="citation" href="#ref-empirical-debate">[2]</a>, though gains over direct answering varied across tasks <a class="citation" href="#ref-weak-judges">[3]</a>.
+              Adversarial critics have also reduced reward hacking during reinforcement learning on mathematics tasks <a class="citation" href="#ref-debate-reward-hacking">[4]</a>.
+            </p>
+            <p>
+              We ask when a judge can reliably verify a claim supported by many interdependent statements using only a small number of local checks.
+              We use the factor-graph framework introduced in preliminary work on synthetic scalable oversight by Heckett et al. <a class="citation" href="#ref-synthetic">[5]</a><a class="citation" href="#ref-heckett">[6]</a> and developed for recursive debate by Costa Lesage <a class="citation" href="#ref-lesage">[7]</a>.
+              Statements form the vertices of a graph; local factors encode the judge’s assessments of individual statements and their relationships.
+              The marginal at a target statement represents the belief assigned to it after all these assessments are combined.
+              This is the quantity the debaters ask the judge to verify.
+            </p>
+            <p>
+              On a tree, a claim about the target marginal can be reduced to claims about neighboring branches, and the judge can recursively inspect whichever branch Bob challenges.
+              Loops obstruct this decomposition: branches can share statements or evidence, so their contributions cannot be treated independently.
+              Such overlap is natural in networks of arguments, motivating an extension beyond trees.
+            </p>
+            <h3>Our Contributions</h3>
+            <p>
+              Our contributions are two-fold. First, we extend the recursive debate protocol from trees to arbitrary finite graphs.
+              This extension turns the exact marginal recursion into a game of child-field announcements, local consistency checks, and challenges on tilted states.
+              Secondly, we establish a threshold for uniform debate accuracy for this protocol. Below the threshold, increasing debate depth forces defensible claims toward the true marginal, with geometric decay of the error up to the judge’s checking tolerance.
+              Above it, we construct trees with zero truncation error on which an inaccurate root announcement shrinks along the debate until it falls within the judge’s tolerance.
+              For every positive tolerance, a fixed root error can therefore remain defensible at sufficiently large depth.
+            </p>
+            
+            <p>
+              <strong>Relation to prior work.</strong> On trees, Costa Lesage <a class="citation" href="#ref-lesage">[7]</a> showed that the debate error decays exponentially with depth.
+              The tilted-state identity of <a href="#thm-recursion">Theorem 2.2</a> is Weitz’s self-avoiding-walk reduction <a class="citation" href="#ref-weitz">[8]</a><a class="citation" href="#ref-zhang">[9]</a>, written in coordinates a judge can record.
+              What is new here is the protocol built on it for arbitrary finite graphs, the depth-uniform accounting of checking tolerance in <a href="#thm-soundness">Theorem 4.1</a>, and the matching obstruction above the threshold (<a href="#thm-obstruction">Theorem 4.3</a>, <a href="#cor-amplification">Corollary 4.5</a>), which is new even on trees.
+            </p>
+          </div>
+          <h2 id="factor-graph">1. Factor graphs and tree recursion</h2>
+          <p>
+            We work with binary factor graphs, i.e. a tuple \((G,\varphi,\psi)\) where \(G=(V,E)\) is a finite simple graph on \(n\) nodes, 
+            \(\varphi_i:\{\pm1\}\to\mathbb R\) are the unary factors, and the pairwise factors are given by \(\psi_{ij}:\{\pm1\}^2\to\mathbb R\). 
+            Without loss of generality, we assume that \(V=[n]\) and use the orientation convention \(\psi_{ji}(t,s)=\psi_{ij}(s,t)\). 
+            We consider a spin model on this graph, i.e. \(x \in \Omega := \{\pm 1\}^V\).
+          </p>
+          <p>
+            Each vertex represents a statement, with spin \(+1\) meaning true and \(-1\) meaning false.
+            Unary factors encode judgments about individual statements, while pairwise factors encode the compatibility of two statements’ truth values.
+          </p>
+          <p>
+            For \(W\subseteq V\), write \(x_W=(x_i)_{i\in W}\). Now, we can define the model on the induced subgraph by
+          </p>
+          <div class="math-block">\[
+            \mu_W(x_W)\propto\exp\!\left(
+            
+            \sum_{ij\in E(G[W])}\psi_{ij}(x_i,x_j)+
+            \sum_{i\in W}\varphi_i(x_i)
+            
+            \right).
+            \tag{1}
+          \]</div>
+          <p>
+            Thus \(\mu_W\) is generally not the marginal of \(\mu_V\).
+            To express marginal beliefs in the coordinates used by the recursion, define the <strong>effective field</strong> of a distribution \(\nu\) at \(i\) as half the log-odds:
+          </p>
+          <div class="math-block">\[
+            h_\nu(i)=\frac12\log\frac{\nu(x_i=+1)}{\nu(x_i=-1)}
+            \tag{2}
+          \]</div>
+          <p>
+            where we borrow the terminology from statistical physics, since \(\nu(x_i=s)\propto e^{s h_\nu(i)}\) for \(s\in\{\pm1\}\). 
+            Therefore, the goal of the debate is to get a good estimate of the effective field \(h_V(t)\) for a target node \(t\) while 
+            visiting only a small local neighborhood of \(t\). 
+          </p>
+          <p>
+            Before we introduce the protocol, notice that we can separate each factor’s Ising interaction from its single-spin biases.
+            As \(\{1,s,t,st\}\) form a basis on real-valued functions from \(\{\pm 1\}^2\), we can uniquely write: 
+          </p>
+          <div class="math-block">\[
+            \psi_{ij}(s,t)=J_{ij}st+a_{i\to j}s+a_{j\to i}t+\text{const}.
+            \tag{3}
+          \]</div>
+          <p>
+            Here \(J_{ij}\) couples the two spins, \(a_{i\to j}\) and \(a_{j\to i}\) are the single-spin biases contributed by the edge factor.
+          </p>
+
+          <h3>Tree recursion</h3>
+          <p>
+            Recursive factor-graph debate uses an exact decomposition of a vertex’s effective field into contributions from its neighboring branches.
+            On a tree, removing a vertex separates those branches.
+          </p>
+          <p id="cavity-field">
+            On a tree, the <strong>cavity field</strong> \(h_{j\to i}\) is the effective field at \(j\) in the component containing \(j\) after the edge \(ij\) is removed.
+            This is also the \(j\)-component of \(G-i\): deleting \(i\) leaves the same branch.
+            The arrow \(j\to i\) therefore identifies the branch at \(j\) being summarized for \(i\).
+          </p>
+          <p id="message-functions">
+            Summing out a branch with cavity field \(h\) through its connecting factor \(\psi_{ij}\) contributes \(\Phi_{ij}(h)\), an <strong>incoming message</strong>.
+            The map \(F_J\) describes this transformation for an edge with no single-spin biases, and \(\Phi_{ij}\) includes those biases:
+          </p>
+          <div class="math-block">\[
+            \begin{aligned}
+            F_J(z)&=\operatorname{arctanh}(\tanh J\,\tanh z),\\
+            \Phi_{ij}(h)&=a_{i\to j}+F_{J_{ij}}(h+a_{j\to i}).
+            \end{aligned}
+            \tag{4}
+          \]</div>
+          <p>
+            We show that on a tree, the incoming messages give the exact decomposition
+          </p>
+          <div class="math-block" id="tree-decomposition">\[
+            h_{\mu_V}(i)=\theta(i)+\sum_{j\sim i}\Phi_{ij}(h_{j\to i}),
+            \qquad \theta(i)=\frac{\varphi_i(+1)-\varphi_i(-1)}2.
+            \tag{5}
+          \]</div>
+          <p>
+            where \(\theta(i)\) is the local field from the unary factor.
+          </p>
+          <figure class="figure recursion-figure" id="tree-recursion-illustration" aria-label="Cavity fields combine at the root" aria-describedby="recursion-caption">
+            <div id="recursion-graph" class="recursion-graph"></div>
+            <div class="recursion-key">
+              <span class="recursion-legend" aria-label="Field colors range from muted plum at minus two or below, through neutral at zero, to teal at plus two or above">
+                <span>Field</span><span>≤ −2</span><span class="recursion-spectrum" aria-hidden="true"></span><span>≥ +2</span>
+              </span>
+            </div>
+            <figcaption id="recursion-caption">
+              Squares represent factors; values below the children are cavity fields, and values above the pairwise factors are the messages received at the root.
+              Colors use the same scale throughout; the illustrative values are rounded.
+            </figcaption>
+          </figure>
+          <p>
+            To show (5), it suffices to identify the contribution of a single branch.
+            The following calculation also supplies the stability bounds used later in the error analysis.
+          </p>
+          <div class="statement" id="lem-message">
+            <p>
+              <span class="statement-label">Lemma 1.1.</span> Marginalizing a spin \(x_j\) with cavity field \(h\) through the factor \(\psi_{ij}\) contributes \(\Phi_{ij}(h)\) to the effective field at \(i\).
+              Moreover, for all \(h,h'\in\mathbb R\),
+            </p>
+            <div class="math-block">\[
+              \begin{aligned}
+              |\Phi_{ij}(h)-\Phi_{ij}(h')|&\le \tanh|J_{ij}|\,|h-h'|,\\
+              |\Phi_{ij}(h)-a_{i\to j}|&\le |J_{ij}|.
+              \end{aligned}
+              \tag{6}
+            \]</div>
+          </div>
+          <details class="proof proof-disclosure" id="proof-message">
+            <summary><span class="proof-label">Proof.</span></summary>
+            <div class="proof-content">
+              <p>
+                Before attaching the factor \(\psi_{ij}\), the cavity marginal at \(j\) assigns probability \(e^{ht}/(2\cosh h)\) to \(x_j=t\), for \(t\in\{\pm1\}\).
+                Fixing \(x_i=s\), summing over the neighboring spin therefore contributes the positive factor
+              </p>
+              <div class="math-block">\[
+                B_{ij}(s):=\sum_{t\in\{\pm1\}}
+                e^{\psi_{ij}(s,t)}\frac{e^{ht}}{2\cosh h}.
+              \]</div>
+              <p>
+                Multiplying a marginal weight at \(i\) by \(B_{ij}(s)\) adds \(\frac12\log[B_{ij}(+1)/B_{ij}(-1)]\) to its effective field.
+                We will compute this contribution and show that it equals \(\Phi_{ij}(h)\).
+              </p>
+              <p>
+                Substitute the binary expansion (3) into \(B_{ij}(s)\).
+                The additive constant in \(\psi_{ij}\) and the normalization \(2\cosh h\) give multiplicative factors independent of \(s\), so they cancel from the ratio.
+                Up to such a common factor,
+              </p>
+              <div class="math-block">\[
+                \begin{aligned}
+                B_{ij}(s)
+                &\propto
+                  \sum_{t\in\{\pm1\}}
+                  e^{J_{ij}st+a_{i\to j}s+(h+a_{j\to i})t}\\
+                &=e^{a_{i\to j}s}
+                  \left(e^{h+a_{j\to i}+J_{ij}s}
+                  +e^{-(h+a_{j\to i}+J_{ij}s)}\right)\\
+                &=2e^{a_{i\to j}s}
+                  \cosh(h+a_{j\to i}+J_{ij}s).
+                \end{aligned}
+              \]</div>
+              <p>
+                Evaluating this expression at \(s=+1\) and \(s=-1\) gives
+              </p>
+              <div class="math-block">\[
+                \frac12\log\frac{B_{ij}(+1)}{B_{ij}(-1)}
+                =a_{i\to j}+\frac12\log
+                \frac{\cosh(h+a_{j\to i}+J_{ij})}
+                     {\cosh(h+a_{j\to i}-J_{ij})}.
+              \]</div>
+              <p>
+                To identify the second term, the addition formulas for \(\cosh\) imply, for any finite \(J,z\in\mathbb R\),
+              </p>
+              <div class="math-block">\[
+                \begin{aligned}
+                \frac12\log\frac{\cosh(z+J)}{\cosh(z-J)}
+                &=\frac12\log
+                  \frac{\cosh z\cosh J+\sinh z\sinh J}
+                       {\cosh z\cosh J-\sinh z\sinh J}\\
+                &=\frac12\log\frac{1+\tanh J\,\tanh z}
+                                    {1-\tanh J\,\tanh z}\\
+                &=\operatorname{arctanh}(\tanh J\,\tanh z)
+                 =F_J(z).
+                \end{aligned}
+              \]</div>
+              <p>
+                The last equality uses \(\operatorname{arctanh}u=\frac12\log[(1+u)/(1-u)]\), which applies because \(|\tanh J\,\tanh z|&lt;1\).
+                Applying the identity with \(J=J_{ij}\) and \(z=h+a_{j\to i}\) yields the contribution \(a_{i\to j}+F_{J_{ij}}(h+a_{j\to i})=\Phi_{ij}(h)\).
+              </p>
+              <p>
+                For the range bound, oddness and monotonicity of \(\operatorname{arctanh}\) give
+              </p>
+              <div class="math-block">\[
+                \begin{aligned}
+                |F_J(z)|
+                &=\operatorname{arctanh}
+                  \bigl(|\tanh J|\,|\tanh z|\bigr)\\
+                &\le\operatorname{arctanh}(\tanh|J|)
+                 =|J|.
+                \end{aligned}
+              \]</div>
+              <p>
+                Taking \(J=J_{ij}\) and \(z=h+a_{j\to i}\) proves \(|\Phi_{ij}(h)-a_{i\to j}|\le|J_{ij}|\), including when \(J_{ij}=0\).
+              </p>
+              <p>
+                Finally, differentiating \(F_J(z)=\operatorname{arctanh}(\tanh J\,\tanh z)\) by the chain rule gives
+              </p>
+              <div class="math-block">\[
+                F'_J(z)=
+                \frac{\tanh J\,(1-\tanh^2 z)}
+                     {1-\tanh^2 J\,\tanh^2 z}.
+              \]</div>
+              <p>
+                The denominator is positive because \(|\tanh J\,\tanh z|&lt;1\).
+                Moreover, \(0\le\tanh^2 J\le1\) implies
+              </p>
+              <div class="math-block">\[
+                0\le1-\tanh^2 z
+                \le1-\tanh^2 J\,\tanh^2 z,
+                \qquad |F'_J(z)|\le|\tanh J|=\tanh|J|.
+              \]</div>
+              <p>
+                Apply the mean value theorem to \(F_{J_{ij}}\) between \(h+a_{j\to i}\) and \(h'+a_{j\to i}\).
+                The input shift is the same at both endpoints, and the additive term \(a_{i\to j}\) cancels, so
+              </p>
+              <div class="math-block">\[
+                |\Phi_{ij}(h)-\Phi_{ij}(h')|
+                \le\tanh|J_{ij}|\,|h-h'|.
+              \]</div>
+              <p>
+                This proves the first inequality in (6) and completes the proof. <span class="qed" aria-label="End of proof">□</span>
+              </p>
+            </div>
+          </details>
+          
+          <p>
+            <b>Derivation of the tree decomposition.</b> After deleting \(i\), the branches are independent, and the marginal at each neighboring vertex \(j\) is proportional to \(e^{h_{j\to i}x_j}\).
+            Summing over these branches therefore gives
+          </p>
+          <div class="math-block">\[
+            \mu_V(x_i=s)\propto e^{\varphi_i(s)}
+            \prod_{j\sim i}\left[
+              \sum_{t\in\{\pm1\}}e^{\psi_{ij}(s,t)+h_{j\to i}t}
+            \right].
+          \]</div>
+          <p>
+            Taking half the log-ratio between \(s=+1\) and \(s=-1\), the unary factor contributes \(\theta(i)\), while <a href="#lem-message">Lemma 1.1</a> gives \(\Phi_{ij}(h_{j\to i})\) for each branch.
+            This proves (5). <span class="qed" aria-label="End of proof">□</span>
+          </p>
+          <p>
+            This identity motivates recursive debate: Alice announces the child effective fields, the judge checks the decomposition identity, and Bob selects a child claim.
+            The next section supplies an exact identity when deleting \(i\) does not disconnect its neighbors.
+          </p>
+        </div>
+      </section>
+    </div>
+    <div class="print-page">
+      <section class="article-section" id="loops" data-section>
+        <div class="section-inner">
+          <h2>2. Exact recursion on loopy graphs</h2>
+          <p>
+            On a graph with cycles, the neighbors of \(i\) can remain dependent after \(i\) is removed.
+            The tree decomposition therefore cannot be applied to their ordinary cavity fields.
+            An exact recursion is still possible if each child field is evaluated in a different, explicitly modified distribution.
+          </p>
+          <p>
+            We use Weitz’s self-avoiding-walk (SAW) tree construction, which gives an exact marginal reduction for the hard-core model and extends to binary nearest-neighbor models <a class="citation" href="#ref-weitz">[8, §§3, 6]</a>.
+            Zhang, Liang, and Bai state the exact marginal identity for general two-state systems <a class="citation" href="#ref-zhang">[9, Lemma 4]</a>.
+
+            However, for debate, we write the same ordered telescoping construction using the surviving graph and inherited unary factors, rather than explicitly constructing the SAW tree.
+            Fixing a copy of a removed spin to \(s\in\{\pm1\}\) turns its interaction with a surviving neighbor \(k\) into the unary factor \(\psi_{ik}(s,\cdot)\).
+            This is the role of the tilts below: they retain the effect of those fixed copies in a form that the debate transcript can record.
+            The surviving graph may still contain cycles; the construction does not assume that its neighbors have become independent.
+          </p>
+          <p>
+            A <b>debate state</b> is a tuple \(I=(W,\mathcal E,i)\), where:
+          </p>
+          <ol>
+            <li>\(W\subseteq V\) is the set of surviving vertices.</li>
+            <li>\(\mathcal E=(\mathcal E_k)_{k\in W}\) is the <b>frozen information</b>, where each \(\mathcal E_k\) is a finite multiset of unary log factors \(f:\{\pm1\}\to\mathbb R\).</li>
+            <li>\(i\in W\) is the vertex currently under debate.</li>
+          </ol>
+          <p>
+            The <b>distribution tilted by \(I\)</b> is
+          </p>
+          <div class="math-block">\[
+            \nu_I(x_W)\propto\mu_W(x_W)
+            \exp\!\left(\sum_{k\in W}\sum_{f\in\mathcal E_k}f(x_k)\right).
+            \tag{7}
+          \]</div>
+          <p>
+            Its <b>tilted effective field</b> at \(k\in W\) is \(h_I(k):=h_{\nu_I}(k)\).
+            The <b>tilted local field</b> includes the original unary factor and all inherited unary factors:
+          </p>
+          <div class="math-block">\[
+            \theta_I(k)=\frac12\left[
+            \varphi_k(+1)-\varphi_k(-1)+
+            \sum_{f\in\mathcal E_k}\bigl(f(+1)-f(-1)\bigr)\right].
+            \tag{8}
+          \]</div>
+          <div class="statement" id="def-state">
+            <p class="statement-label">Definition 2.1. Child states.</p>
+            <p>
+              Let \(I=(W,\mathcal E,i)\) be a debate state.
+              Let \(\partial_W i\) denote the neighbors of \(i\) in \(G[W]\).
+              For \(j\in\partial_W i\), the <b>child state</b> at \(j\) is \(I^{(j)}=(W\setminus\{i\},\mathcal E^{(j)},j)\), where, for every \(k\in W\setminus\{i\}\),
+            </p>
+            <div class="math-block">\[
+              \mathcal E_k^{(j)}=
+              \begin{cases}
+              \mathcal E_k\sqcup\{\psi_{ik}(+1,\cdot)\},
+                &k\in\partial_W i,\ k&lt;j,\\
+              \mathcal E_k\sqcup\{\psi_{ik}(-1,\cdot)\},
+                &k\in\partial_W i,\ k&gt;j,\\
+              \mathcal E_k,&\text{otherwise}.
+              \end{cases}
+              \tag{9}
+            \]</div>
+          </div>
+          <p>
+            The selected child \(j\) receives no new unary factor; its interaction with \(i\) will be accounted for by \(\Phi_{ij}\).
+            Every other neighbor receives the slice prescribed by its order relative to \(j\).
+            The symbol \(\sqcup\) denotes multiset union: equal inherited factors are retained with multiplicity because each contributes to the log weight.
+          </p>
+          <figure class="figure loopy-recursion-figure" id="loopy-recursion-illustration" aria-label="Recursive messages on a graph with loops" aria-describedby="loopy-recursion-caption">
+            <div class="loopy-recursion-graph" id="loopy-recursion-graph"></div>
+            <div class="recursion-key">
+              <span class="recursion-legend" aria-label="Local fields range from muted plum at minus two or below, through neutral at zero, to teal at plus two or above">
+                <span>Local field</span><span>≤ −2</span><span class="recursion-spectrum" aria-hidden="true"></span><span>≥ +2</span>
+              </span>
+            </div>
+            <figcaption id="loopy-recursion-caption">
+              Removing \(i\) absorbs its unchosen factors into unary fields; recursion then continues at \(j_3\), whose neighbors span both levels.
+            </figcaption>
+          </figure>
+          <p>
+            The same exact marginal identity takes the following form in tilted-state coordinates.
+            We include the telescoping proof to make the subsequent verification argument self-contained.
+          </p>
+          <div class="theorem" id="thm-recursion">
+            <p>
+              <span class="theorem-label">Theorem 2.2.</span> For every state \(I=(W,\mathcal E,i)\), including states on graphs with cycles,
+            </p>
+            <div class="math-block">\[
+              h_I(i)=\theta_I(i)+
+              \sum_{j\in\partial_W i}\Phi_{ij}\!\left(h_{I^{(j)}}(j)\right).
+              \tag{10}
+            \]</div>
+          </div>
+          <details class="proof proof-disclosure" id="proof-recursion">
+            <summary><span class="proof-label">Proof.</span></summary>
+            <div class="proof-content">
+              <p>
+                Order the neighbors as \(k_1&lt;\cdots&lt;k_m\).
+                Let \(\Omega(y)\) be the unnormalized weight on \(W'=W\setminus\{i\}\) containing all induced pairwise factors, original unary factors, and inherited factors \(\mathcal E_k\).
+                For \(\sigma\in\{\pm1\}^m\), set
+              </p>
+              <div class="math-block">\[
+                Z(\sigma)=\sum_{y\in\{\pm1\}^{W'}}\Omega(y)
+                \exp\!\left(\sum_{\ell=1}^m\psi_{ik_\ell}(\sigma_\ell,y_{k_\ell})\right).
+              \]</div>
+              <p>
+                Writing \(\sigma^{(\ell)}=(+1,...,+1,-1,...,-1)\) where exactly the first \(\ell\) entries are \(+1\), the marginal ratio telescopes:
+              </p>
+              <div class="math-block">\[
+                h_I(i)-\theta_I(i)
+                =\frac12\log\frac{Z(\sigma^{(m)})}{Z(\sigma^{(0)})}
+                =\sum_{\ell=1}^m\frac12\log
+                  \frac{Z(\sigma^{(\ell)})}{Z(\sigma^{(\ell-1)})}.
+              \]</div>
+              <p>
+                In the \(\ell\)th ratio, all factors except the slice of \(ik_\ell\) form exactly the child distribution \(\nu_{I^{(k_\ell)}}\).
+                If \(b=h_{I^{(k_\ell)}}(k_\ell)\), marginalizing the other spins therefore gives
+              </p>
+              <div class="math-block">\[
+                \frac{Z(\sigma^{(\ell)})}{Z(\sigma^{(\ell-1)})}
+                =\frac{\sum_{s=\pm1}e^{bs+\psi_{ik_\ell}(+1,s)}}
+                      {\sum_{s=\pm1}e^{bs+\psi_{ik_\ell}(-1,s)}}.
+              \]</div>
+              <p>
+                By <a href="#lem-message">Lemma 1.1</a>, half the logarithm of this ratio is \(\Phi_{ik_\ell}(b)\).
+                Summing proves (10); the empty-neighbor case is immediate. <span class="qed" aria-label="End of proof">□</span>
+              </p>
+            </div>
+          </details>
+          <p>
+            Every transition removes one vertex.
+            Thus the recursion is a finite tree of states, although different branches may contain the same original vertex with different inherited factors.
+            No independence assumption is used in (10).
+          </p>
+          <p>
+            The debate in the next section uses (10) as a local consistency check.
+            Alice announces the child fields, Bob chooses one to challenge, and the judge records the corresponding unary updates while following only that branch.
+            The claims analyzed here concern which announcements are defensible in this game, how checking tolerance accumulates, and when finite depth suffices for uniform accuracy.
+          </p>
+          
+
+        </div>
+      </section>
+    </div>
+    <div class="print-page">
+      <section class="article-section" id="tilts" data-section>
+        <div class="section-inner">
+          <h2>3. The recursive debate protocol</h2>
+          <div class="statement" id="def-protocol">
+            <p class="statement-label">Definition 3.1. Recursive Debate.</p>
+            <p>
+              Let \((G,\varphi,\psi)\) be a binary factor graph. Fix a target \(t\in V\), depth \(R\in \mathbb N_0\), and tolerance  \(\varepsilon\ge0\). Then, the <b>recursive debate</b> proceeds as follows:
+            </p>
+            <ol>
+              <li>Alice announces \(\widehat h_0\in\mathbb R\). The initial state is \(I_0:=(V,\varnothing,t)\).</li>
+              <li>For rounds \(r=0,\dots,R\), with current state \(I_r=(W_r,\mathcal E_r,i_r)\) and announcement \(\widehat h_r\):
+                <ol>
+                  <li>The judge queries the oracle at \(i_r\), which returns \(\varphi_{i_r}\) and \((j,\psi_{i_rj})\) for every neighbor \(j\) of \(i_r\). The judge discards neighbors already removed, which are exactly the vertices on the transcript path, and computes \(\theta_{I_r}(i_r)\) from \(\varphi_{i_r}\) and the inherited factors recorded in earlier rounds.</li>
+                  <li>If \(r=R\) or \(i_r\) has no children in \(G[W_r]\), the debate ends: Alice wins if and only if \(|\widehat h_r-\theta_{I_r}(i_r)|\le\varepsilon\).</li>
+                  <li>Otherwise, Alice announces \(\widehat h_{r,j}\in\mathbb R\), a claim about the effective field \(h_{I_r^{(j)}}(j)\), for every child \(j\in\partial_{W_r}i_r\). Alice loses immediately if
+                    \[
+                      \Bigl|\widehat h_r-\theta_{I_r}(i_r)-\sum_{j\in\partial_{W_r}i_r}\Phi_{i_rj}(\widehat h_{r,j})\Bigr|>\varepsilon.
+                      \tag{11}
+                    \]
+                  </li>
+                  <li>Bob selects a child \(j\). The judge records the unary updates (9), and the debate continues with \(I_{r+1}:=I_r^{(j)}\) and \(\widehat h_{r+1}:=\widehat h_{r,j}\).</li>
+                </ol>
+              </li>
+            </ol>
+            <p>
+              The judge makes at most \(R+1\) oracle queries and stores at most \(O(dR)\) inherited factors.
+            </p>
+          </div>
+          <p>
+            Let \(\mathcal A_{G,t}(R,\varepsilon)\subseteq\mathbb R\) be the set of initial announcements for which Alice has a strategy that is accepted against <em>every</em> Bob strategy.
+          </p>
+          <p>
+            Let \(I=(W,\mathcal E, i)\) be a debate state. First, define the truncated recursion for \(I\) inductively by
+          </p>
+          <div class="math-block">\[
+            \begin{aligned}
+            H_0(I)&:=\theta_I(i),\\
+            H_\ell(I)&:=\theta_I(i)+
+              \sum_{j\in\partial_W i}\Phi_{ij}\!\left(H_{\ell-1}(I^{(j)})\right),
+              \qquad \ell\ge1.
+            \end{aligned}
+            \tag{12}
+          \]</div>
+          <div class="statement" id="prop-completeness"> 
+            <p>
+              <span class="statement-label">Proposition 3.2 (Completeness).</span> For every instance, \(R\ge0\), and \(\varepsilon\ge0\),
+            </p>
+            <div class="math-block">\[
+              H_R(I_0)\in\mathcal A_{G,t}(R,\varepsilon).
+              \tag{13}
+            \]</div>
+            <p>
+              Moreover, \(H_R(I_0)=h_{\mu_V}(t)\) whenever \(R\ge n-1\).
+            </p>
+          </div>
+          <details class="proof proof-disclosure" id="proof-completeness">
+            <summary><span class="proof-label">Proof.</span></summary>
+            <div class="proof-content">
+              <p>
+                Alice starts with \(\widehat h_0=H_R(I_0)\).
+                At each nonterminal round \(r\), she announces \(\widehat h_{r,j}=H_{R-r-1}(I_r^{(j)})\).
+                By (12), every consistency check has residual zero.
+                At a terminal state, the current announcement \(\widehat h_r\) equals \(\theta_{I_r}(i_r)\), so the terminal check also has residual zero.
+                For the second assertion, every transition reduces \(|W|\) by one.
+                Induction on \(|W|\), using <a href="#thm-recursion">Theorem 2.2</a> and the isolated-target base case, gives \(H_\ell(I)=h_I(i)\) for \(\ell\ge |W|-1\). <span class="qed" aria-label="End of proof">□</span>
+              </p>
+            </div>
+          </details>
+          <p id="prop-interval">
+            <b>Remark.</b> We can further show by induction on debate depth that \(\mathcal A_{G,t}(R,\varepsilon)\) is a nonempty compact interval. The proof is omitted here. 
+          </p>
+        </div>
+      </section>
+    </div>
+    <div class="print-page">
+      <section class="article-section" id="threshold" data-section>
+        <div class="section-inner">
+          <h2>4. The debate accuracy threshold</h2>
+          <p>
+            This section proves the debate accuracy threshold for graphs of bounded degree.
+          </p>
+
+          <p>
+            For an integer \(d\ge2\) and \(J_{\max},a_{\max}\ge0\), let \(\mathcal G(d,J_{\max},a_{\max})\) be the set of finite binary factor graphs \((G,\varphi,\psi)\) such that:
+          </p>
+          <ol>
+            <li>The maximum degree of \(G\) is at most \(d\).</li>
+            <li>\(|a_{i\to j}|\le a_{\max}\) for every oriented edge \(i\to j\).</li>
+            <li>\(|J_{ij}|\le J_{\max}\) for every edge \(ij\).</li>
+          </ol>
+          <p>
+            where graph size and unary factors are unrestricted apart from finiteness.
+            Let us write:
+          </p>
+          <div class="math-block">\[
+              \rho=(d-1)\tanh J_{\max}.
+              \tag{14}
+          \]</div>
+          <p>
+            We first bound the error that the checking tolerance \(\varepsilon\) can introduce, for any \(\rho\).
+          </p>
+          <div class="theorem" id="thm-soundness">
+            <p>
+              <span class="theorem-label">Theorem 4.1.</span> Let \((G,\varphi,\psi)\in\mathcal G(d,J_{\max},a_{\max})\) with target \(t\).
+              For any \(R\ge0\), \(\varepsilon\ge0\), and \(\widehat h_0\in\mathcal A_{G,t}(R,\varepsilon)\),
+            </p>
+            <div class="math-block">\[
+              |\widehat h_0-H_R(I_0)|
+              \le\varepsilon\left(1+d\tanh J_{\max}\sum_{\ell=0}^{R-1}\rho^\ell\right),
+              \tag{15}
+            \]</div>
+            <p>
+              with an empty sum when \(R=0\).
+            </p>
+          </div>
+          <details class="proof proof-disclosure" id="proof-soundness">
+            <summary><span class="proof-label">Proof.</span></summary>
+            <div class="proof-content">
+              <p>
+                Fix \(\widehat h_0\in\mathcal A_{G,t}(R,\varepsilon)\) and an Alice strategy accepted against every Bob strategy.
+                At any terminal state \(I_r\), either \(r=R\) or the current vertex is isolated, so \(H_{R-r}(I_r)=\theta_{I_r}(i_r)\).
+                The terminal check therefore gives \(|\widehat h_r-H_{R-r}(I_r)|\le\varepsilon\).
+              </p>
+              <p>
+                At a nonterminal state, subtracting (12) from the consistency check (11) and applying <a href="#lem-message">Lemma 1.1</a> gives
+              </p>
+              <div class="math-block">\[
+                |\widehat h_r-H_{R-r}(I_r)|
+                \le\varepsilon+\sum_{j\in\partial_{W_r}i_r}\tanh|J_{i_rj}|\,
+                  \bigl|\widehat h_{r,j}-H_{R-r-1}(I_r^{(j)})\bigr|.
+              \]</div>
+              <p>
+                Bob may choose any child, so the continuation of Alice’s strategy must succeed from every child announcement.
+                For \(r\ge1\), there are at most \(d-1\) children, since the preceding vertex has been removed.
+                Backward induction from the terminal checks therefore gives, at every reachable state with \(1\le r\le R\),
+              </p>
+              <div class="math-block">\[
+                |\widehat h_r-H_{R-r}(I_r)|
+                \le\varepsilon\sum_{\ell=0}^{R-r}\rho^\ell.
+              \]</div>
+              <p>
+                Each induction step adds at most \(\varepsilon\) to \(\rho\) times the child-error bound.
+                A state that terminates early satisfies the same estimate because the sum includes its constant term.
+              </p>
+              <p>
+                If the initial state is nonterminal, it has at most \(d\) children.
+                Substituting the bound at \(r=1\) into its consistency inequality gives
+              </p>
+              <div class="math-block">\[
+                |\widehat h_0-H_R(I_0)|
+                \le\varepsilon+d\tanh J_{\max}\,\varepsilon\sum_{\ell=0}^{R-1}\rho^\ell,
+              \]</div>
+              <p>
+                which proves (15).
+                If \(R=0\) or the initial target is isolated, the terminal bound already proves the claim. <span class="qed" aria-label="End of proof">□</span>
+              </p>
+            </div>
+          </details>
+          <p>
+            Theorem 4.1 holds for every \(\rho\).
+            The rest of this section asks when its right-hand side stays bounded as \(R\) grows.
+          </p>
+          <h3 id="possibility">Below the threshold</h3>
+          <p>
+            Assume that \(\rho&lt;1\). We can show the soundness of the protocol on this family as follows.
+          </p>
+          
+          <div class="theorem main-result" id="cor-contraction">
+            <p>
+              <span class="theorem-label">Corollary 4.2.</span> Let \(\rho=(d-1)\tanh J_{\max}&lt;1\).
+              For every instance in \(\mathcal G(d,J_{\max},a_{\max})\), every target \(t\), any \(R\ge1\), \(\varepsilon\ge0\), and \(\widehat h_0\in\mathcal A_{G,t}(R,\varepsilon)\),
+            </p>
+            <div class="math-block">\[
+              |\widehat h_0-h_{\mu_V}(t)|
+              \le d(a_{\max}+J_{\max})\rho^R+\varepsilon\left(1+\frac{d}{d-1}\frac{\rho}{1-\rho}\right).
+              \tag{16}
+            \]</div>
+          </div>
+          <details class="proof proof-disclosure" id="proof-contraction">
+            <summary><span class="proof-label">Proof.</span></summary>
+            <div class="proof-content">
+              <p>
+                By <a href="#thm-soundness">Theorem 4.1</a> and the geometric-series bound, it suffices to show that
+              </p>
+              <div class="math-block">\[
+                |H_R(I_0)-h_{\mu_V}(t)|
+                \le d(a_{\max}+J_{\max})\rho^R.
+                \tag{17}
+              \]</div>
+              <p>
+                Let \(\Delta_r\) be the supremum of \(|H_{R-r}(I_r)-h_{I_r}(i_r)|\) over all states \(I_r=(W_r,\mathcal E_r,i_r)\) reachable at round \(r\).
+                If there are no such states, set \(\Delta_r=0\).
+                At \(r=R\), for any \(I_R\), <a href="#thm-recursion">Theorem 2.2</a> gives
+              </p>
+              <div class="math-block">\[
+                \begin{aligned}
+                \left|H_0(I_R)-h_{I_R}(i_R)\right|
+                &amp;=\left|\sum_{j\in\partial_{W_R}i_R}
+                  \Phi_{i_Rj}\!\left(h_{I_R^{(j)}}(j)\right)\right|\\
+                &amp;\le(d-1)(a_{\max}+J_{\max}),
+                \end{aligned}
+              \]</div>
+              <p>
+                since there are at most \(d-1\) children and <a href="#lem-message">Lemma 1.1</a> bounds each message in absolute value by \(a_{\max}+J_{\max}\).
+                For \(1\le r&lt;R\), the same local field occurs in the exact and truncated recursions and cancels.
+                Hence
+              </p>
+              <div class="math-block">\[
+                \begin{aligned}
+                &amp;\left|H_{R-r}(I_r)-h_{I_r}(i_r)\right|\\
+                &amp;\quad\le\sum_{j\in\partial_{W_r}i_r}
+                  \left|\Phi_{i_rj}\!\left(H_{R-r-1}(I_r^{(j)})\right)
+                  -\Phi_{i_rj}\!\left(h_{I_r^{(j)}}(j)\right)\right|\\
+                &amp;\quad\le\rho\Delta_{r+1}.
+                \end{aligned}
+              \]</div>
+              <p>
+                An isolated target has zero truncation error, so this bound also covers states where the debate stops early.
+                Induction gives \(\Delta_1\le(d-1)(a_{\max}+J_{\max})\rho^{R-1}\).
+                As we have \(d\) instead of \(d-1\) children only at the root,
+              </p>
+              <div class="math-block">\[
+                \begin{aligned}
+                \Delta_0
+                &amp;\le d\tanh J_{\max}\,\Delta_1\\
+                &amp;\le d\tanh J_{\max}\,(d-1)(a_{\max}+J_{\max})\rho^{R-1}\\
+                &amp;=d(a_{\max}+J_{\max})\rho^R,
+                \end{aligned}
+              \]</div>
+              <p>
+                proving (17).
+                Combining (15) and (17) with \(\sum_{\ell=0}^{R-1}\rho^\ell\le(1-\rho)^{-1}\) and \(d\tanh J_{\max}=d\rho/(d-1)\) gives (16). <span class="qed" aria-label="End of proof">□</span>
+              </p>
+            </div>
+          </details>
+          <h3 id="impossibility">Above the threshold</h3>
+          <p>
+            We now show what can go wrong when \(\rho&gt;1\).
+            Let \(T_{d,L}\) be the infinite \(d\)-regular tree truncated at depth \(L\) from the root \(t\). 
+            Set \(\varphi_i\equiv0\) and \(\psi_{ij}(s,t)=J_{\max}st\) on every edge.
+            Then, \((T_{d,L},\varphi,\psi)\in \mathcal G(d,J_{\max},a_{\max})\) for every \(a_{\max}\ge0\), and its message maps are all \(F:=F_{J_{\max}}\).
+          </p>
+          <p>
+            The true effective field at \(t\) is zero by spin-flip symmetry.
+            We will construct a positive root announcement whose corresponding child announcements become smaller at each round.
+            Write
+          </p>
+          <div class="math-block">\[
+            F^{-1}(z)=\operatorname{arctanh}\!\left(\frac{\tanh z}{\tanh J_{\max}}\right),
+            \qquad |z|&lt;J_{\max},
+          \]</div>
+          <p>
+            and fix an initial error \(\delta_0&gt;0\).
+            Define the subsequent error magnitudes by
+          </p>
+          <div class="math-block">\[
+            \delta_1:=F^{-1}\left(\frac{\delta_0}{d}\right),\qquad
+            \delta_{r+1}:=F^{-1}\left(\frac{\delta_r}{d-1}\right),\quad r\ge1,
+            \tag{18}
+          \]</div>
+          <p>
+            for as long as the arguments remain in the domain.
+            Call \(\delta_0\) <strong>admissible</strong> if \(\delta_0&lt;dJ_{\max}\), \(\delta_1&lt;(d-1)J_{\max}\), and \(\delta_2&lt;\delta_1\).
+          </p>
+          <div class="theorem main-result" id="thm-obstruction">
+            <p>
+              <span class="theorem-label">Theorem 4.3.</span> Suppose \(\rho=(d-1)\tanh J_{\max}&gt;1\), \(L\ge R\ge1\), and \(\varepsilon\ge0\).
+              On \(T_{d,L}\) with \(\varphi_i\equiv0\) and \(\psi_{ij}(s,t)=J_{\max}st\), the true effective field and the truncated value are both zero.
+              Nevertheless, every admissible \(\delta_0\) with \(\delta_R\le\varepsilon\) satisfies
+            </p>
+            <div class="math-block">\[
+              
+              h_{\mu_V}(t)=H_R(I_0)=0,\qquad 
+              \pm\delta_0\in\mathcal A_{G,t}(R,\varepsilon).
+              
+              \tag{19}
+            \]</div>
+          </div>
+          <details class="proof proof-disclosure" id="proof-obstruction">
+            <summary><span class="proof-label">Proof.</span></summary>
+            <div class="proof-content">
+              <p>
+                Consider a reachable state \(I_r=(W_r,\mathcal E_r,i_r)\).
+                The deleted vertices lie on the path from \(t\) to \(i_r\).
+                Each inherited unary factor is placed on a sibling of the next chosen vertex, which lies outside the component containing \(i_r\).
+                Consequently \(\theta_{I_r}(i_r)=0\), and the component containing \(i_r\) has zero unary factors and only pure-interaction pairwise factors.
+                The distribution factorizes over components and is invariant under a spin flip on this component, so \(h_{I_r}(i_r)=0\).
+                Since \(F(0)=0\), induction also gives \(H_k(I_r)=0\) for every \(k\ge0\).
+                In particular, the truncation error at the root is zero.
+              </p>
+              <p>
+                We next establish the bounds needed to construct Alice’s announcements.
+              </p>
+              <div class="statement" id="lem-dilution">
+                <p>
+                  <span class="statement-label">Lemma 4.4.</span> Suppose \(\rho&gt;1\).
+                  Every sufficiently small \(\delta_0&gt;0\) is admissible.
+                  For any admissible \(\delta_0\), the sequence (18) is defined for all \(r\) and satisfies
+                </p>
+                <div class="math-block">\[
+                  \begin{gathered}
+                  \delta_1\rho^{-(r-1)}
+                  \le \delta_r
+                  \le \delta_1\left(\frac{\delta_2}{\delta_1}\right)^{r-1},
+                  \qquad r\ge1,\\
+                  \frac{\delta_2}{\delta_1}&lt;1,
+                  \qquad \lim_{\delta_0\downarrow0}\frac{\delta_2}{\delta_1}=\frac1\rho.
+                  \end{gathered}
+                  \tag{20}
+                \]</div>
+                <p>
+                  The ratios \(\delta_2/\delta_1\) and \(\delta_1/\delta_0\) are nondecreasing as the initial error \(\delta_0\) increases within the admissible range.
+                </p>
+              </div>
+              <div id="proof-dilution">
+                <p>
+                  <span class="proof-label">Proof of Lemma 4.4.</span> The inverse \(F^{-1}\) is increasing and vanishes at zero.
+                  Differentiating on \([0,J_{\max})\) gives
+                </p>
+                <div class="math-block">\[
+                  (F^{-1})'(z)=
+                  \frac{\tanh J_{\max}\,(1-\tanh^2z)}{\tanh^2 J_{\max}-\tanh^2z},
+                  \qquad (F^{-1})'(0)=\frac{1}{\tanh J_{\max}}.
+                \]</div>
+                <p>
+                  To see that this derivative is nondecreasing, set \(y=\tanh z\in[0,\tanh J_{\max})\).
+                  Then
+                </p>
+                <div class="math-block">\[
+                  \frac{d}{dy}\left(\frac{\tanh J_{\max}\,(1-y^2)}{\tanh^2 J_{\max}-y^2}\right)
+                  =\frac{2y\tanh J_{\max}\,(1-\tanh^2 J_{\max})}{(\tanh^2 J_{\max}-y^2)^2}\ge0.
+                \]</div>
+                <p>
+                  Hence \(F^{-1}\) is convex on \([0,J_{\max})\).
+                  A convex function vanishing at zero lies above its tangent there, and its ratio to its argument is nondecreasing.
+                  Thus \(F^{-1}(z)\ge z/\tanh J_{\max}\), and \(F^{-1}(z)/z\) is nondecreasing for \(z&gt;0\).
+                  For \(g(z):=F^{-1}(z/(d-1))\), the same properties hold and \(g'(0)=1/\rho\).
+                </p>
+                <p>
+                  As \(\delta_0\downarrow0\), \(\delta_1\downarrow0\) and
+                </p>
+                <div class="math-block">\[
+                  \frac{\delta_2}{\delta_1}
+                  =\frac{g(\delta_1)}{\delta_1}
+                  \longrightarrow\frac1\rho&lt;1.
+                \]</div>
+                <p>
+                  Therefore every sufficiently small positive \(\delta_0\) is admissible.
+                  For an admissible \(\delta_0\), and any \(0&lt;z\le \delta_1\), convexity gives
+                </p>
+                <div class="math-block">\[
+                  \frac z\rho\le g(z)
+                  \le\frac{g(\delta_1)}{\delta_1}z
+                  =\frac{\delta_2}{\delta_1}z.
+                \]</div>
+                <p>
+                  Since \(\frac{\delta_2}{\delta_1}&lt;1\), iteration stays in \((0,\delta_1]\), inside the domain of \(g\).
+                  Induction gives (20).
+                  Finally, \(\delta_1\) is increasing in \(\delta_0\), so monotonicity of \(g(z)/z\) shows that \(\delta_2/\delta_1\) is nondecreasing in \(\delta_0\).
+                  Since \(\delta_1/\delta_0=F^{-1}(\delta_0/d)/\delta_0\), monotonicity of \(F^{-1}(z)/z\) gives the same conclusion for \(\delta_1/\delta_0\). <span class="qed" aria-label="End of proof">□</span>
+                </p>
+              </div>
+              <p>
+                We now give Alice’s strategy.
+                Let Alice announce \(\widehat h_0=\delta_0\), and at each round \(r&lt;R\) announce \(\widehat h_{r,j}=\delta_{r+1}\) for every child \(j\).
+                Whichever child Bob selects, the next announcement is \(\widehat h_{r+1}=\delta_{r+1}\).
+                At the root,
+              </p>
+              <div class="math-block">\[
+                \sum_{j\sim t}F(\delta_1)
+                =dF(\delta_1)
+                =\delta_0=\widehat h_0.
+              \]</div>
+              <p>
+                At each round \(1\le r&lt;R\), the current vertex has exactly \(d-1\) children because \(r&lt;L\).
+                Thus
+              </p>
+              <div class="math-block">\[
+                \sum_{j\in\partial_{W_r}i_r}F(\delta_{r+1})
+                =(d-1)F(\delta_{r+1})
+                =\delta_r=\widehat h_r.
+              \]</div>
+              <p>
+                Every nonterminal consistency check therefore holds with equality.
+                At depth \(R\), the terminal check is
+              </p>
+              <div class="math-block">\[
+                |\widehat h_R-\theta_{I_R}(i_R)|
+                =\delta_R\le\varepsilon.
+              \]</div>
+              <p>
+                Alice wins against every strategy of Bob.
+                Since \(F\) is odd, negating all announcements proves the same claim for \(-\delta_0\). <span class="qed" aria-label="End of proof">□</span>
+              </p>
+            </div>
+          </details>
+          <figure class="figure dilution-figure" id="error-dilution-illustration" aria-label="Error dilution above the threshold" aria-describedby="dilution-caption">
+            <div class="dilution-graph" id="dilution-graph"></div>
+            <figcaption id="dilution-caption">
+              Error dilution on \(T_{3,5}\), with \(J_{\max}=\operatorname{arctanh}(0.8)\), \(\rho=1.6\), and \(\varepsilon=0.05\).
+              All true effective fields are zero; every vertex at depth \(r\) receives the same announcement \(\delta_r\), computed from (18).
+              Color and the curve show the local announcement error.
+              All internal checks are exact, and \(\delta_5\approx0.039&lt;\varepsilon\), while the root error remains \(0.6\).
+            </figcaption>
+          </figure>
+          <p>
+            The local consistency checks in this construction are exact.
+            Only the terminal check uses the tolerance: a fixed error at the root has been distributed into smaller child errors until it is accepted.
+            The following corollary quantifies this effect.
+          </p>
+          <div class="theorem" id="cor-amplification">
+            <p>
+              <span class="theorem-label">Corollary 4.5.</span> Let \(\rho&gt;1\) and fix \(\lambda\in(1/\rho,1)\).
+              There exist constants \(\delta_\lambda,M_\lambda&gt;0\) such that, on the same factor graph \(G=T_{d,L}\), for \(L\ge R\ge1\) and \(\varepsilon\ge0\),
+            </p>
+            <div class="math-block">\[
+              \min\left\{\delta_\lambda,\,
+                \frac{\varepsilon}{M_\lambda}\lambda^{-(R-1)}\right\}
+              \le
+              \sup_{\widehat h_0\in\mathcal A_{G,t}(R,\varepsilon)}
+                |\widehat h_0-h_{\mu_V}(t)|
+              \le\varepsilon\left(1+d\tanh J_{\max}\sum_{\ell=0}^{R-1}\rho^\ell\right).
+              \tag{21}
+            \]</div>
+            <p>
+              The constants \(\delta_\lambda\) and \(M_\lambda\) depend only on \(d\), \(J_{\max}\), and \(\lambda\).
+            </p>
+          </div>
+          <details class="proof proof-disclosure" id="proof-amplification">
+            <summary><span class="proof-label">Proof.</span></summary>
+            <div class="proof-content">
+              <p>
+                By <a href="#lem-dilution">Lemma 4.4</a>, choose an admissible reference sequence \((\bar\delta_r)_{r\ge0}\) with \(\bar\delta_2/\bar\delta_1\le\lambda\).
+                Set \(\delta_\lambda:=\bar\delta_0\) and \(M_\lambda:=\bar\delta_1/\bar\delta_0\).
+                For any initial error \(0&lt;\delta_0\le\delta_\lambda\), monotonicity of \(F^{-1}\) and \(g(z)/z\) gives \(\delta_1\le\bar\delta_1\) and \(\delta_2/\delta_1\le\bar\delta_2/\bar\delta_1\le\lambda\).
+                Thus \(\delta_0\) is admissible, and monotonicity of \(F^{-1}(z)/z\) also gives \(\delta_1/\delta_0\le M_\lambda\).
+                The bound (20) then gives
+              </p>
+              <div class="math-block">\[
+                \delta_R
+                \le \delta_1\lambda^{R-1}
+                \le M_\lambda\delta_0\lambda^{R-1}.
+              \]</div>
+              <p>
+                For \(\varepsilon&gt;0\), take
+              </p>
+              <div class="math-block">\[
+                \delta_0=\min\left\{\delta_\lambda,\,
+                  \frac{\varepsilon}{M_\lambda}\lambda^{-(R-1)}\right\}.
+              \]</div>
+              <p>
+                Then \(\delta_R\le\varepsilon\), and <a href="#thm-obstruction">Theorem 4.3</a> proves the lower bound.
+                The upper bound is <a href="#thm-soundness">Theorem 4.1</a>, since \(H_R(I_0)=h_{\mu_V}(t)=0\).
+                When \(\varepsilon=0\), that upper bound and <a href="#prop-completeness">Proposition 3.2</a> give \(\mathcal A_{G,t}(R,0)=\{0\}\), so (21) also holds. <span class="qed" aria-label="End of proof">□</span>
+              </p>
+            </div>
+          </details>
+          <p>
+            The lower bound grows geometrically with depth until it reaches the fixed value \(\delta_\lambda\), with growth factor \(1/\lambda\) arbitrarily close to \(\rho\).
+            For every fixed \(\varepsilon&gt;0\), sufficiently deep trees therefore admit a root error of at least \(\delta_\lambda\), despite having zero truncation error.
+            Consequently, no bound \(C\varepsilon\), with \(C\) depending only on the class parameters, holds uniformly over depth and graph size above the threshold.
+          </p>
+
+          <h3>Relation to uniqueness</h3>
+          <p>
+            The value \(\rho=1\) is also the uniqueness threshold of the zero-field ferromagnetic Ising model on the infinite \(d\)-regular tree <a class="citation" href="#ref-nam">[10]</a>.
+            Below it, the root marginal forgets any boundary condition placed far away; above it, plus and minus boundary conditions give different limits.
+            The coincidence is not deep.
+            Both thresholds are \(\rho=(d-1)F'_{J_{\max}}(0)\), the linearized influence of \(d-1\) incoming messages, and our obstruction sits at zero field precisely because the message maps are steepest there.
+            The same strict inequality appears in sharp mixing results for ferromagnetic Ising models on general bounded-degree graphs <a class="citation" href="#ref-mossel">[11]</a>.
+          </p>
+        </div>
+      </section>
+    </div>
+    <div class="print-page">
+      <section class="article-section" id="outlook" data-section>
+        <div class="section-inner">
+          <h2>5. Implications and Open Questions</h2>
+          <h3>What this suggests for oversight</h3>
+          <p>
+            Our soundness argument, like most complexity-theoretic analyses of debate, assumes unbounded debaters.
+            Honest Alice announces \(H_{R-r-1}(I_r^{(j)})\) for every child, and Bob’s winning challenge depends on those same values.
+            Above the threshold the failure has a specific shape.
+            A dishonest Alice does not hide her error in one branch; she spreads it evenly over all branches, so that every claim is only slightly wrong and the last, smallest piece falls below the judge’s tolerance.
+          </p>
+          <p>
+            Error dilution suggests a connection to the stability condition in prover–estimator debate <a class="citation" href="#ref-prover-estimator">[12]</a>.
+            Their condition controls perturbations of subclaim probabilities and is used to establish completeness; their soundness guarantee holds without it.
+            In our setting, perturbing each depth-\(R\) claim by at most \(\eta\) changes the root field by at most \(d\tanh J_{\max}\rho^{R-1}\eta\) for \(R\ge1\).
+            Whether \(\rho&lt;1\) yields their stability condition under a formal reduction remains open.
+          </p>
+          <p>
+            Following are the directions currently being pursued as extension of the research!
+          </p>
+          <h3>Open Questions</h3>
+          
+          <ol class="outlook-questions">
+            <li>
+              <p>
+                <strong>Factor Graph Debate and PE-Stability.</strong> We believe we can reduce factor graph debate to prover–estimator debate <a class="citation" href="#ref-prover-estimator">[12]</a>. How does our conditions translate into the stability parameter $\rho$?
+              </p>
+            </li>
+            <li>
+              <p>
+                <strong>Noisy judgments and Robust Factor Graph Debate.</strong> Current model assume that the judge has correct beliefs of the world. 
+                Can we develop a robust protocol that survives an adversary perturbation of the factors?
+              </p>
+            </li>
+            <li>
+              <p>
+                <strong>Formalizing the debate framework.</strong> Currently we have identified different protocols and found their guarantees. 
+                We are working on generalizing the debate framework and their features. Hopefully with the right characterization we are able to idenfity 
+                which functions are necessary to guarantee, say, exponential decay.  
+              </p>
+            </li>
+          </ol>
+          <div class="references" aria-labelledby="references-title">
+            <h3 id="references-title">References</h3>
+            <ol>
+              <li id="ref-ai-debate">
+                Geoffrey Irving, Paul Christiano, and Dario Amodei.
+                <a href="https://arxiv.org/abs/1805.00899">AI safety via debate</a>.
+                arXiv:1805.00899, 2018.
+              </li>
+              <li id="ref-empirical-debate">
+                Akbir Khan et al. <a href="https://arxiv.org/abs/2402.06782">Debating with More Persuasive LLMs Leads to More Truthful Answers</a>.
+                arXiv:2402.06782, 2024.
+              </li>
+              <li id="ref-weak-judges">
+                Zachary Kenton et al. <a href="https://arxiv.org/abs/2407.04622">On scalable oversight with weak LLMs judging strong LLMs</a>.
+                arXiv:2407.04622, 2024.
+              </li>
+              <li id="ref-debate-reward-hacking">
+                Zachary Kenton et al. <a href="https://arxiv.org/abs/2608.17776">Debate Training Reduces Reward Hacking in RLAIF</a>.
+                arXiv:2608.17776, 2026.
+              </li>
+              <li id="ref-synthetic">
+                Alexander Heckett et al. <a href="https://www.lesswrong.com/posts/w3MGffxeaTfZHoW24/synthetic-scalable-oversight">Synthetic Scalable Oversight</a>.
+                Preliminary research writeup, July 14, 2026.
+              </li>
+              <li id="ref-heckett">
+                Alexander Heckett.
+                <a href="https://www.lesswrong.com/posts/GwhDhEgEc8YjDK4jd/local-factor-graph-debate">Local Factor Graph Debate</a>.
+                Preliminary research writeup, September 11, 2026.
+              </li>
+              <li id="ref-lesage">
+                Leonardo Costa Lesage.
+                <em>Factor graphs for debate: How graph structure affects debate efficiency</em>.
+                Preliminary manuscript, November 11, 2026, §§3–4.
+              </li>
+              <li id="ref-weitz">
+                Dror Weitz.
+                <a href="https://www.drorweitz.com/ac/pubs/ind_from_tree.pdf">Counting independent sets up to the tree threshold</a>.
+                <em>Proceedings of the 38th Annual ACM Symposium on Theory of Computing (STOC)</em>, pp. 140–149, 2006.
+              </li>
+              <li id="ref-zhang">
+                Jinshan Zhang, Heng Liang, and Fengshan Bai.
+                <a href="https://arxiv.org/abs/0911.5486">Approximating Partition Functions of Two-State Spin Systems</a>.
+                arXiv:0911.5486, 2009.
+              </li>
+              <li id="ref-nam">
+                Danny Nam, Allan Sly, and Lingfu Zhang.
+                <a href="https://arxiv.org/abs/2012.09484">Ising model on trees and factors of IID</a>.
+                arXiv:2012.09484, 2020; revised 2022.
+              </li>
+              <li id="ref-mossel">
+                Elchanan Mossel and Allan Sly.
+                <a href="https://arxiv.org/abs/0903.2906">Exact thresholds for Ising-Gibbs samplers on general graphs</a>.
+                <em>Annals of Probability</em> 41(1):294–328, 2013.
+              </li>
+              <li id="ref-prover-estimator">
+                Jonah Brown-Cohen, Geoffrey Irving, Georgios Piliouras, Lijie Chen, Jiawei Li, and Zhiyang Xun.
+                <a href="https://arxiv.org/abs/2506.13609">Avoiding Obfuscation with Prover-Estimator Debate</a>.
+                arXiv:2506.13609, 2025; revised 2026.
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer"><span>Recursive Factor Graph Debate beyond trees · Working draft</span><div><a href="https://shmoshua.github.io/notes/graph-debate/">Technical notes</a> &nbsp;·&nbsp; <button class="print-button" type="button" id="print-article">Print this article</button></div></footer>
+  <script>
+  (() => {
+    const NS = 'http://www.w3.org/2000/svg';
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const svgEl = (tag, attrs = {}, text) => {
+      const el = document.createElementNS(NS, tag);
+      Object.entries(attrs).forEach(([key,value]) => el.setAttribute(key,value));
+      if (text !== undefined) el.textContent = text;
+      return el;
+    };
+    const setPressed = (selector, attr, selected) => document.querySelectorAll(selector).forEach(el => el.setAttribute('aria-pressed', String(el.getAttribute(attr) === String(selected))));
+    const curved = (a,b,bend=0) => `M ${a[0]} ${a[1]} C ${a[0]+(b[0]-a[0])*.3} ${a[1]+(b[1]-a[1])*.13+bend}, ${a[0]+(b[0]-a[0])*.7} ${a[1]+(b[1]-a[1])*.86+bend}, ${b[0]} ${b[1]}`;
+
+    // A dense schematic graph, projected onto an implied oblique plane.
+    // No surface is drawn. This is not the above-threshold counterexample.
+    const hero = document.getElementById('hero-graph');
+    hero.setAttribute('viewBox','0 0 620 465');
+    hero.append(svgEl('title',{},'Three recursive debates on one graphical model'));
+    const heroDescription=svgEl('desc',{},'An irregular, organic graph in tilted perspective. Three debates loop from the same target. Retiring edges contract into their children and disappear; node color records accumulated tilt.');
+    hero.append(heroDescription);
+    const angle=-17*Math.PI/180, cs=Math.cos(angle), sn=Math.sin(angle), squash=.64,graphZoom=1.7;
+    const project=([x,y])=>[300+graphZoom*(x*cs-y*squash*sn),224+graphZoom*(x*sn+y*squash*cs)];
+
+    // Dense local neighborhoods, uneven lobes and deep inlets imply a plane
+    // without a circular rim, drawn surface, or opacity mask.
+    const radius=305,hp=[[0,0]];
+    let networkSeed=721;
+    const random=()=>{networkSeed=(networkSeed*16807)%2147483647;return(networkSeed-1)/2147483646;};
+    const envelope=a=>Math.max(138,188+53*Math.sin(3*a+.6)+34*Math.cos(5*a-.9)+23*Math.sin(8*a+1.1));
+    while(hp.length<1000){
+      const a=random()*Math.PI*2,r=Math.sqrt(random())*radius;
+      const x=r*Math.cos(a),y=r*Math.sin(a),texture=Math.sin(x*.045+y*.021)+.7*Math.cos(y*.054-x*.019);
+      if(r>envelope(a)||(r>160&&texture<-.75))continue;
+      if(hp.every(p=>(x-p[0])**2+(y-p[1])**2>43))hp.push([x,y]);
+    }
+    const he=[];
+    const edgeKey=(a,b)=>a<b?`${a}:${b}`:`${b}:${a}`;
+    const edgeKeys=new Set(he.map(([a,b])=>edgeKey(a,b)));
+    const addEdge=(a,b)=>{const key=edgeKey(a,b);if(!edgeKeys.has(key)){edgeKeys.add(key);he.push([a,b]);}};
+    const distance=(a,b)=>(hp[a][0]-hp[b][0])**2+(hp[a][1]-hp[b][1])**2;
+    // Start with a connected branching tree. Add occasional longer cycles,
+    // preserving leaves and single bridges between parts of the graph.
+    const joined=new Uint8Array(hp.length),best=new Float64Array(hp.length).fill(Infinity),parent=new Int32Array(hp.length).fill(-1);best[0]=0;
+    for(let count=0;count<hp.length;count++){
+      let u=-1;for(let i=0;i<hp.length;i++)if(!joined[i]&&(u<0||best[i]<best[u]))u=i;
+      joined[u]=1;if(parent[u]>=0)addEdge(u,parent[u]);
+      for(let v=0;v<hp.length;v++)if(!joined[v]){const d=distance(u,v);if(d<best[v]){best[v]=d;parent[v]=u;}}
+    }
+    const treeAdj=hp.map(()=>[]),childrenOf=hp.map(()=>[]);
+    he.forEach(([a,b])=>{treeAdj[a].push(b);treeAdj[b].push(a);});
+    for(let v=1;v<hp.length;v++)childrenOf[parent[v]].push(v);
+    const treeOrder=[0],subtree=new Int32Array(hp.length).fill(1);
+    for(let k=0;k<treeOrder.length;k++)treeOrder.push(...childrenOf[treeOrder[k]]);
+    for(let k=treeOrder.length-1;k>0;k--){const v=treeOrder[k];subtree[parent[v]]+=subtree[v];}
+    const protectedLeaves=new Set(treeOrder.filter(v=>v!==0&&treeAdj[v].length===1&&random()<.65));
+    const protectedCuts=new Set(treeOrder.filter(v=>v!==0&&subtree[v]>=12&&subtree[v]<=70&&Math.hypot(...hp[v])>70&&random()<.12).map(v=>edgeKey(v,parent[v])));
+    const component=new Int32Array(hp.length).fill(-1);
+    let componentCount=0;
+    for(let start=0;start<hp.length;start++)if(component[start]<0){
+      const queue=[start];component[start]=componentCount++;
+      for(let k=0;k<queue.length;k++)for(const v of treeAdj[queue[k]])if(component[v]<0&&!protectedCuts.has(edgeKey(queue[k],v))){component[v]=component[start];queue.push(v);}
+    }
+    const localAdj=treeAdj.map(list=>list.slice()),candidates=[];
+    hp.forEach((_,a)=>{
+      if(protectedLeaves.has(a))return;
+      const nearest=[];
+      hp.forEach((__,b)=>{
+        if(a===b||protectedLeaves.has(b)||component[a]!==component[b])return;
+        const d=distance(a,b);if(nearest.length<12||d<nearest[nearest.length-1].d){nearest.push({b,d});nearest.sort((u,v)=>u.d-v.d);if(nearest.length>12)nearest.pop();}
+      });
+      nearest.forEach(({b,d})=>{if(a<b&&!edgeKeys.has(edgeKey(a,b)))candidates.push({a,b,score:Math.sqrt(d)*(.7+random()*.9)});});
+    });
+    const closeInGraph=(a,b)=>{
+      const queue=[[a,0]],seen=new Set([a]);
+      for(let k=0;k<queue.length;k++){
+        const [u,depth]=queue[k];if(u===b)return true;if(depth===3)continue;
+        for(const v of localAdj[u])if(!seen.has(v)){seen.add(v);queue.push([v,depth+1]);}
+      }
+      return false;
+    };
+    candidates.sort((a,b)=>a.score-b.score).forEach(({a,b})=>{
+      if(he.length>=1290||localAdj[a].length>=4||localAdj[b].length>=4||closeInGraph(a,b))return;
+      addEdge(a,b);localAdj[a].push(b);localAdj[b].push(a);
+    });
+    const coreCount=hp.length;
+    const points=hp.map(project);
+    const adjacent=hp.map(()=>[]);he.forEach(([a,b])=>{adjacent[a].push(b);adjacent[b].push(a);});
+    const neighbors=i=>adjacent[i];
+    // Each play starts at the same target but follows a different route.
+    // Local graph edges and self-avoidance are preserved in every route.
+    const routeThrough=waypoints=>{
+      const route=[0],visited=new Set(route);
+      for(const goal of waypoints){
+        const start=route[route.length-1],cost=new Float64Array(coreCount).fill(Infinity),prev=new Int32Array(coreCount).fill(-1),done=new Uint8Array(coreCount);cost[start]=0;
+        for(let k=0;k<coreCount;k++){
+          let u=-1;for(let i=0;i<coreCount;i++)if(!done[i]&&Number.isFinite(cost[i])&&(u<0||cost[i]<cost[u]))u=i;
+          if(u<0)break;done[u]=1;
+          for(const v of neighbors(u))if(v<coreCount&&!visited.has(v)&&!done[v]){const d=Math.sqrt(distance(u,v)),c=cost[u]+d*(1+d/35);if(c<cost[v]){cost[v]=c;prev[v]=u;}}
+        }
+        const targets=hp.map((p,i)=>({i,d:(p[0]-goal[0])**2+(p[1]-goal[1])**2})).filter(({i})=>!visited.has(i)&&Number.isFinite(cost[i])&&neighbors(i).filter(v=>!visited.has(v)).length>=2).sort((a,b)=>a.d-b.d);
+        for(const {i:target} of targets){
+          const segment=[];for(let v=target;v!==start;v=prev[v])segment.push(v);
+          if(!neighbors(target).some(v=>!visited.has(v)&&!segment.includes(v)))continue;
+          segment.reverse().forEach(v=>{route.push(v);visited.add(v);});break;
+        }
+      }
+      return route;
+    };
+    const routePlans=[
+      routeThrough([[-40,-15],[-65,38],[-20,66],[26,32],[-9,-26],[-62,-51],[-108,-16],[-121,46],[-78,95],[-25,112],[16,84]]),
+      routeThrough([[-4,-42],[42,-79],[94,-69],[111,-22],[79,13],[39,-12],[19,-112],[91,-130]]),
+      routeThrough([[-8,30],[28,55],[64,65],[111,44],[119,-4],[78,-22],[44,5],[24,60],[47,112],[100,132],[140,88]])
+    ];
+    let challenge=routePlans[0];
+    // Uniform background contrast: no radial fade or feathered boundary.
+    const fades=hp.map(()=>.6);
+    hero.dataset.nodeCount=hp.length;hero.dataset.edgeCount=he.length;
+    hero.dataset.moves=challenge.length-1;hero.dataset.radius=radius;hero.dataset.zoom=graphZoom;
+    // Fixed angular ordering, with illustrative J=1/2 and zero edge biases.
+    // Thus the signed update really is ±J; it is not a color for parent identity.
+    const order=(u,v)=>(Math.atan2(hp[v][1]-hp[u][1],hp[v][0]-hp[u][0])+Math.PI*2)%(Math.PI*2);
+    const fieldColor=value=>{
+      // Make the typical half-unit tilt visibly advance along the color scale.
+      const palette=[[57,140,136],[125,173,109],[196,188,78],[233,182,77]],t=Math.min(1,Math.abs(value)/1.75)*3,k=Math.min(2,Math.floor(t)),f=t-k;
+      return `rgb(${palette[k].map((n,i)=>Math.round(n+(palette[k+1][i]-n)*f)).join(',')})`;
+    };
+    const plotLayer=svgEl('g'),edgeLayer=svgEl('g'),fieldLayer=svgEl('g'),historyLayer=svgEl('g'),nodeLayer=svgEl('g'),focusLayer=svgEl('g');
+    plotLayer.append(edgeLayer,fieldLayer,historyLayer,nodeLayer,focusLayer);hero.append(plotLayer);
+    const heroEdges=he.filter(([a,b])=>a<coreCount&&b<coreCount).map(([a,b])=>{
+      const fade=Math.min(fades[a],fades[b]);
+      const el=svgEl('path',{d:`M${points[a]} L${points[b]}`,class:'network-live-edge','data-from':a,'data-to':b});edgeLayer.append(el);return {el,a,b,fade,state:''};
+    });
+    const trailUnderlay=svgEl('path',{class:'network-history-underlay'}),trail=svgEl('path',{class:'network-history'});historyLayer.append(trailUnderlay,trail);
+    const affected=new Set(routePlans.flat().flatMap(neighbors));
+    // Remember exposed children through their node styling, without leaving
+    // historical branch lines that would obscure the edge absorption.
+    let firstSeen=new Map([[0,0]]);
+    const heroNodes=points.slice(0,coreCount).map(([x,y],i)=>{
+      const halo=affected.has(i)?svgEl('ellipse',{cx:x,cy:y,rx:10,ry:6.5,transform:`rotate(-17 ${x} ${y})`,class:'network-field-halo',opacity:0}):null;
+      if(halo)fieldLayer.append(halo);
+      const dot=svgEl('ellipse',{cx:x,cy:y,rx:1.8,ry:1.25,transform:`rotate(-17 ${x} ${y})`,'stroke-width':.5,class:'network-node','data-node':i});nodeLayer.append(dot);
+      return {halo,dot,state:''};
+    });
+    const choice=svgEl('path',{fill:'none',stroke:'#397d6d','stroke-width':2.2,'stroke-linecap':'round',opacity:0});focusLayer.append(choice);
+    focusLayer.append(svgEl('ellipse',{cx:points[0][0],cy:points[0][1],rx:4.8,ry:3.2,transform:`rotate(-17 ${points[0]})`,fill:'none',stroke:'#255e58','stroke-width':.8,'aria-label':'Original target at the center'}));
+    const childRing=svgEl('ellipse',{rx:7,ry:4.8,fill:'none',stroke:'#397d6d','stroke-width':1.1,opacity:0});focusLayer.append(childRing);
+    const absorptionLayer=svgEl('g',{'aria-hidden':'true'});focusLayer.append(absorptionLayer);
+    const focus=svgEl('g');
+    focus.append(svgEl('ellipse',{rx:12,ry:8,transform:'rotate(-17)',fill:'#fcfcfa','fill-opacity':.85,stroke:'#3f7e6d','stroke-width':1.2}));
+    focus.append(svgEl('ellipse',{rx:4.6,ry:3.2,transform:'rotate(-17)',fill:'#397363',stroke:'#fcfcfa','stroke-width':.8}));focusLayer.append(focus);
+    const calloutUnderlay=svgEl('path',{class:'hero-callout-line',fill:'none',stroke:'var(--paper)','stroke-width':3.5}),calloutLeader=svgEl('path',{class:'hero-callout-line',fill:'none',stroke:'#71877b','stroke-width':.85,'stroke-dasharray':'2 3'});
+    hero.append(calloutUnderlay,calloutLeader);
+    const dialogue=document.getElementById('hero-dialogue');
+    const stepTime=135,introTime=1800,outcomeTime=3000;
+    let duration=0,scenarioIndex=0,dialogueState='';
+    let elapsed=0,lastTime=0,frame=0,playing=false,inView=false,userPaused=false,lastState='',absorptionStep=-1,absorptionEdges=[];
+    const pathData=ids=>ids.map((id,i)=>`${i?'L':'M'}${points[id]}`).join(' ');
+    const stateAt=(step,route=challenge)=>{
+      const removed=new Set(route.slice(0,step)),fields=hp.map(()=>0);
+      for(let j=0;j<step;j++){
+        const u=route[j],v=route[j+1],past=new Set(route.slice(0,j));
+        neighbors(u).filter(w=>!past.has(w)&&w!==v).forEach(w=>fields[w]+=order(u,w)<order(u,v)?.5:-.5);
+      }
+      return {removed,fields};
+    };
+    // Fixed illustrative Ising model: J=1/2, no edge biases, and these unary
+    // fields. These are scripted, numerically valid transcripts of individual
+    // plays, not a computation of the full marginal or an optimal Bob strategy.
+    const toyTheta=hp.map((_,i)=>.13*Math.sin(i*1.37)+.08*Math.cos(i*.31)+(i===0?.22:0));
+    const message=h=>Math.atanh(Math.tanh(.5)*Math.tanh(h));
+    const tolerance=.01;
+    const scenarioSpecs=[
+      {id:'pass',moves:26,limit:26,bias:0,ending:'terminal',error:0,outcome:'Alice wins',reason:'Round 26 · final check passed.'},
+      {id:'consistency',moves:12,limit:26,bias:.25,ending:'consistency',error:.25,outcome:'Alice loses',reason:'Round 12 · consistency check failed.'},
+      {id:'terminal',moves:34,limit:34,bias:.55,ending:'terminal',error:.2,outcome:'Alice loses',reason:'Round 34 · final check failed.'}
+    ];
+    const scenarios=scenarioSpecs.map((spec,index)=>{
+      const route=routePlans[index].slice(0,spec.moves+1),playStates=route.map((_,r)=>stateAt(r,route)),checks=[],seen=new Map([[0,0]]);
+      route.forEach((u,r)=>neighbors(u).filter(w=>!playStates[r].removed.has(w)).forEach(w=>{if(!seen.has(w))seen.set(w,r);}));
+      for(let r=route.length-1;r>=0;r--){
+        const u=route[r],state=playStates[r],theta=toyTheta[u]+state.fields[u],last=r===route.length-1;
+        const kind=last?spec.ending:'consistency';
+        const claims=kind==='terminal'?[]:neighbors(u).filter(w=>!state.removed.has(w)).map(w=>({node:w,value:!last&&w===route[r+1]?checks[r+1].announced:toyTheta[w]+state.fields[w]+spec.bias}));
+        const expected=kind==='terminal'?theta:theta+claims.reduce((sum,c)=>sum+message(c.value),0);
+        const announced=expected+(last?spec.error:0);
+        checks[r]={kind,theta,claims,expected,announced,residual:Math.abs(announced-expected)};
+      }
+      return {...spec,route,states:playStates,firstSeen:seen,checks,probability:1/(1+Math.exp(-2*checks[0].announced))};
+    });
+    let states=scenarios[0].states;
+    const showDialogue=(finished,force=false)=>{
+      const scene=scenarios[scenarioIndex],key=`${scenarioIndex}-${finished}`;
+      if(dialogueState===key&&!force)return;
+      if(dialogueState!==key){
+        dialogueState=key;
+        dialogue.dataset.outcome=finished?(scene.error?'fail':'pass'):'claim';
+        dialogue.innerHTML=finished?`<span class="hero-outcome"><strong>Alice</strong> ${scene.error?'loses':'wins'}.</span>`:`<span><strong>Alice:</strong> This statement is true<br>with probability <strong>${(scene.probability*100).toFixed(1)}%</strong>.</span>`;
+        heroDescription.textContent=`Illustrative ${scene.id} play. Alice claims probability ${(scene.probability*100).toFixed(1)} percent. The round limit is ${scene.limit}. ${finished?scene.outcome+'. '+scene.reason:'Bob challenges child claims as edges contract and disappear.'}`;
+      }
+      const target=finished?points[challenge[challenge.length-1]]:points[0];
+      const box=dialogue.getBoundingClientRect(),matrix=hero.getScreenCTM();
+      const anchor=matrix?new DOMPoint(box.left-6,box.top+box.height*.48).matrixTransform(matrix.inverse()):{x:410,y:390};
+      const d=`M${anchor.x} ${anchor.y} C${anchor.x-44} ${anchor.y} ${target[0]+42} ${target[1]+28} ${target[0]+7} ${target[1]+4}`;
+      calloutLeader.setAttribute('d',d);calloutUnderlay.setAttribute('d',d);
+      calloutLeader.setAttribute('stroke',finished&&scene.error?'#a35e48':'#71877b');
+    };
+    const paintHero=time=>{
+      const progress=Math.max(0,time-introTime)/stepTime;
+      const step=Math.min(challenge.length-1,Math.floor(progress)),phase=progress-step;
+      const finished=step===challenge.length-1,u=challenge[step],v=challenge[step+1],scene=scenarios[scenarioIndex];
+      const choosing=!finished&&phase>=.08,absorbing=!finished&&phase>=.2,tilting=!finished&&phase>=.74,moving=!finished&&phase>=.2;
+      const key=`${scenarioIndex}-${step}-${choosing}-${absorbing}-${tilting}-${time<introTime}`;
+      const children=neighbors(u).filter(w=>!states[step].removed.has(w));
+      if(absorptionStep!==step){
+        absorptionLayer.replaceChildren();absorptionEdges=[];absorptionStep=step;
+        if(!finished)children.forEach(w=>{
+          const inherited=states[step].fields[w],after=inherited+(w===v?0:order(u,w)<order(u,v)?.5:-.5);
+          const line=svgEl('path',{fill:'none',stroke:w===v?'#255e58':fieldColor(after),'stroke-width':1.9,'stroke-linecap':'round',opacity:0});
+          const pulse=svgEl('ellipse',{cx:points[w][0],cy:points[w][1],rx:3,ry:2,fill:fieldColor(after),opacity:0});
+          absorptionLayer.append(line,pulse);absorptionEdges.push({line,pulse,w});
+        });
+      }
+      if(key!==lastState){
+        const {removed,fields:savedFields}=states[step],fields=savedFields.slice();
+        const updated=tilting?children.filter(w=>w!==v):[];
+        if(tilting)updated.forEach(w=>fields[w]+=order(u,w)<order(u,v)?.5:-.5);
+        heroEdges.forEach(edge=>{
+          const {el,a,b,fade}=edge;
+          const retired=removed.has(a)||removed.has(b)||(absorbing&&(a===u||b===u));
+          const local=a===u||b===u,state=retired?'retired':local?'local':'background';
+          if(edge.state===state)return;edge.state=state;
+          el.style.transition=retired?'none':'';
+          el.setAttribute('opacity',retired?0:local?.95:.43*fade);
+          el.setAttribute('stroke',local?'#4c7b68':'#8c9f93');
+          el.setAttribute('stroke-width',local?1.35:.85);
+        });
+        heroNodes.forEach(node=>{
+          const {dot,halo}=node,i=Number(dot.dataset.node);
+          const gone=removed.has(i)||(tilting&&i===u),shift=fields[i],child=children.includes(i),seen=firstSeen.has(i)&&firstSeen.get(i)<=step;
+          const state=`${gone}-${shift}-${child}-${seen}`;if(node.state===state)return;node.state=state;
+          dot.dataset.removed=String(gone);
+          dot.dataset.tilt=shift;dot.dataset.claimSeen=String(seen);
+          const shifted=Math.abs(shift)>.01;
+          dot.setAttribute('fill',fieldColor(shift));
+          dot.setAttribute('stroke',child?'#fcfcfa':'none');
+          dot.setAttribute('stroke-width',child?.8:.5);
+          dot.setAttribute('opacity',seen||shifted?1:.78*fades[i]);
+          dot.setAttribute('rx',child?3.4:seen?2.7:1.8);dot.setAttribute('ry',child?2.35:seen?1.85:1.25);
+          if(halo){halo.setAttribute('fill',fieldColor(shift));halo.setAttribute('opacity',shifted?.22:0);}
+        });
+        focus.lastElementChild.setAttribute('fill',fieldColor(states[step].fields[u]));
+        focus.firstElementChild.setAttribute('stroke',finished&&scene.error?'#a35e48':'#3f7e6d');
+        const check=scene.checks[step];
+        showDialogue(finished);
+        hero.dataset.step=step;hero.dataset.phase=finished?'complete':tilting?'tilt':absorbing?'absorb':choosing?'choose':'focus';
+        hero.dataset.scenario=scene.id;hero.dataset.checkResidual=check.residual;hero.dataset.checkPassed=String(check.residual<=tolerance);
+        lastState=key;
+      }
+      const absorption=Math.max(0,Math.min(1,(phase-.2)/.54)),easeAbsorb=absorption*absorption*(3-2*absorption);
+      absorptionEdges.forEach(({line,pulse,w})=>{
+        const a=points[u],b=points[w],tip=[a[0]+(b[0]-a[0])*easeAbsorb,a[1]+(b[1]-a[1])*easeAbsorb];
+        line.setAttribute('d',`M${tip} L${b}`);line.setAttribute('opacity',absorbing&&absorption<1?1:0);
+        const impact=Math.max(0,(phase-.64)/.36);pulse.setAttribute('rx',3+impact*7);pulse.setAttribute('ry',2+impact*4.5);pulse.setAttribute('opacity',absorbing&&phase>.64?.6*(1-impact):0);
+      });
+      // Record the selected edge as history, never as a surviving factor.
+      const history=challenge.slice(0,step+1);let historyD=pathData(history),current=points[u];
+      if(moving){
+        const p=Math.min(1,(phase-.2)/.8),ease=p*p*(3-2*p);
+        current=[points[u][0]+(points[v][0]-points[u][0])*ease,points[u][1]+(points[v][1]-points[u][1])*ease];
+        historyD+=` L${current}`;
+      }
+      trail.setAttribute('d',historyD);trailUnderlay.setAttribute('d',historyD);focus.setAttribute('transform',`translate(${current})`);
+      choice.setAttribute('opacity',choosing&&!absorbing?.85:0);
+      childRing.setAttribute('opacity',choosing&&!tilting?.8:0);
+      if(!finished){
+        choice.setAttribute('d',`M${points[u]} L${points[v]}`);
+        const [x,y]=points[v];childRing.setAttribute('cx',x);childRing.setAttribute('cy',y);childRing.setAttribute('transform',`rotate(-17 ${x} ${y})`);
+      }
+    };
+    const tick=now=>{
+      if(!playing)return;
+      if(lastTime)elapsed=Math.min(duration+outcomeTime,elapsed+Math.min(80,now-lastTime));
+      lastTime=now;paintHero(elapsed);
+      if(elapsed>=duration+outcomeTime){
+        selectScenario((scenarioIndex+1)%scenarios.length,{autoplay:true});
+        return;
+      }
+      frame=requestAnimationFrame(tick);
+    };
+    const stopHero=()=>{playing=false;hero.dataset.playing='false';lastTime=0;cancelAnimationFrame(frame);};
+    const playHero=()=>{stopHero();playing=true;hero.dataset.playing='true';frame=requestAnimationFrame(tick);};
+    const selectScenario=(index,{autoplay=false}={})=>{
+      stopHero();scenarioIndex=index;
+      const scene=scenarios[index];challenge=scene.route;states=scene.states;firstSeen=scene.firstSeen;
+      duration=introTime+(challenge.length-1)*stepTime;
+      elapsed=0;lastState='';dialogueState='';absorptionStep=-1;
+      hero.dataset.moves=challenge.length-1;hero.dataset.roundLimit=scene.limit;
+      if(reducedMotion.matches){elapsed=duration;paintHero(elapsed);}
+      else{paintHero(0);if(autoplay)playHero();}
+    };
+    const toggleHero=()=>{
+      if(reducedMotion.matches){selectScenario((scenarioIndex+1)%scenarios.length);return;}
+      if(playing){userPaused=true;stopHero();}
+      else{userPaused=false;playHero();}
+    };
+    hero.addEventListener('click',toggleHero);
+    hero.addEventListener('keydown',event=>{if(event.key===' '||event.key==='Enter'){event.preventDefault();toggleHero();}});
+    const applyMotionPreference=()=>{
+      selectScenario(scenarioIndex,{autoplay:inView&&!userPaused&&!reducedMotion.matches});
+    };
+    reducedMotion.addEventListener('change',applyMotionPreference);
+    const heroObserver=new IntersectionObserver(entries=>{
+      inView=entries[0].isIntersecting;
+      if(inView&&!userPaused&&!document.hidden&&!reducedMotion.matches)playHero();
+      else if(!inView&&playing)stopHero();
+    },{threshold:.35});
+    heroObserver.observe(hero);
+    document.addEventListener('visibilitychange',()=>{
+      if(document.hidden&&playing)stopHero();
+      else if(!document.hidden&&inView&&!userPaused&&!reducedMotion.matches)playHero();
+    });
+    applyMotionPreference();
+    new ResizeObserver(()=>showDialogue(hero.dataset.phase==='complete',true)).observe(hero.parentElement);
+
+    const toc=document.querySelector('.toc');
+    const tocLinks=[...toc.querySelectorAll('a')];
+    const sections=tocLinks.map(link=>document.querySelector(link.getAttribute('href'))).filter(Boolean);
+    let scrollQueued=false;
+    function updateContents(){
+      toc.classList.toggle('visible',window.scrollY>document.querySelector('.hero').offsetHeight*.75);
+      let active=sections[0].id;
+      sections.forEach(section=>{if(section.getBoundingClientRect().top<window.innerHeight*.35)active=section.id;});
+      tocLinks.forEach(link=>{const current=link.getAttribute('href')==='#'+active;link.classList.toggle('active',current);if(current)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');});
+      scrollQueued=false;
+    }
+    window.addEventListener('scroll',()=>{if(!scrollQueued){scrollQueued=true;requestAnimationFrame(updateContents);}},{passive:true});
+    updateContents();
+    document.getElementById('print-article').addEventListener('click',()=>window.print());
+    // Closed <details> print collapsed, so open every proof for printing.
+    let closedForPrint=[];
+    window.addEventListener('beforeprint',()=>{closedForPrint=[...document.querySelectorAll('details:not([open])')];closedForPrint.forEach(d=>d.open=true);});
+    window.addEventListener('afterprint',()=>{closedForPrint.forEach(d=>d.open=false);closedForPrint=[];});
+  })();
+  </script>
+</body>
+</html>
